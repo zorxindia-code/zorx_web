@@ -26,7 +26,7 @@ zorx_web/
 │  ├─ images/                contact-map.svg (traced); the female manakin is now a clip in videos/contact/ (her old still is in assets-src/images/)
 │  ├─ screens/               design reference screenshots (landing_showreel.jpeg referenced in comments only)
 │  └─ videos/
-│     ├─ optimized/          loading-bird-ice.mp4, showreel-1080/720.mp4, showreel-poster.jpg  ← served
+│     ├─ optimized/          loading-bird-ice.mp4, showreel-v2-1080/720.mp4, showreel-v2-poster.jpg  ← served
 │     ├─ bird/               processed service birds (*.webm, *-hevc.v2.mp4, *.json, grip JSON) ← served
 │     ├─ contact/            manakins.webm / -hevc.v2.mp4 / -poster.webp / .json ← served
 │     ├─ bird-videos/        ORIGINAL green-screen sources (not used at runtime)

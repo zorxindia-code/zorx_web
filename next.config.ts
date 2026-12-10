@@ -16,9 +16,21 @@ const nextConfig: NextConfig = {
    */
   async headers() {
     const media = "public, max-age=86400, stale-while-revalidate=604800";
-    return ["/videos/:path*", "/clients/:path*", "/logo/:path*", "/images/:path*", "/icons/:path*"].map(
-      (source) => ({ source, headers: [{ key: "Cache-Control", value: media }] }),
-    );
+    // Baseline security headers on every response (no CSP: the site relies on
+    // inline scripts — JSON-LD, the return-to-homepage flag — and Next's own).
+    const security = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "X-Frame-Options", value: "SAMEORIGIN" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+    ];
+    return [
+      { source: "/:path*", headers: security },
+      ...["/videos/:path*", "/clients/:path*", "/logo/:path*", "/images/:path*", "/icons/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: media }],
+      })),
+    ];
   },
   turbopack: {
     rules: {

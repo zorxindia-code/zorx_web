@@ -55,13 +55,15 @@ export const ASSETS = {
    */
   loadingSun: { src: "/icons/loading_sun.png", width: 235, height: 237, cx: 116.5, cy: 117.5 },
   /**
-   * Showreel, re-encoded from /videos/showreel.mp4 (3840×2160, 80 MB, with audio)
-   * to silent H.264 with fast-start. Original untouched.
+   * Showreel (2026-12-10), re-encoded from assets-src/videos/Zorx Website video.mp4
+   * (1920×1080, 24 s, 37.7 MB, silent) to H.264 with fast-start; the poster is
+   * its first frame. "v2" names: new files, so no cached copy of the old reel
+   * is ever served. Original untouched.
    */
   showreel: {
-    small: "/videos/optimized/showreel-720.mp4",
-    large: "/videos/optimized/showreel-1080.mp4",
-    poster: "/videos/optimized/showreel-poster.jpg",
+    small: "/videos/optimized/showreel-v2-720.mp4",
+    large: "/videos/optimized/showreel-v2-1080.mp4",
+    poster: "/videos/optimized/showreel-v2-poster.jpg",
   },
 } as const;
 

@@ -20,8 +20,9 @@ export const metadata: Metadata = {
   ...(SITE_ORIGIN
     ? {
         alternates: { canonical: "/work" },
-        openGraph: { ...OPEN_GRAPH, url: "/work", title: TITLE, description: DESCRIPTION },
-        twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+        // a page's own openGraph replaces the inherited one: name the site's share image again
+        openGraph: { ...OPEN_GRAPH, url: "/work", title: TITLE, description: DESCRIPTION, images: ["/opengraph-image"] },
+        twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/twitter-image"] },
       }
     : {}),
 };

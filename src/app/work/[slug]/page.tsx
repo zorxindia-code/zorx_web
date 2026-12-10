@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { page } = project;
   const path = projectPath(project);
   const title = projectSeoTitle(project);
-  const description = page.seo?.description ?? page.description ?? undefined;
+  // own description; else the first chapter's copy (never the site-wide one twice)
+  const description = page.seo?.description ?? page.description ?? page.chapters?.[0]?.description ?? undefined;
   const firstImage = page.gallery.find((m) => m.type === "image");
   const image = page.seo?.image ?? firstImage?.src;
   const indexed = project.published && !!SITE_ORIGIN;

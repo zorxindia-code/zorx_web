@@ -25,8 +25,8 @@ const BUDGETS = {
   fontsTotal: 80 * KB, // all referenced subsets, measured 65.2 KB (downloaded on this page: Outfit 44.9 + Jost latin 10.5)
   firstScreenMedia: 320 * KB, // measured 262 KB (the loader bird clip)
   perServiceClip: 3.5 * MB, // largest: branding-bird.webm 2.1 MB (HEVC v2 2.1 MB)
-  showreelSmall: 10 * MB, // showreel-720.mp4 9.0 MB
-  showreelLarge: 20 * MB, // showreel-1080.mp4 18.4 MB
+  showreelSmall: 10 * MB, // showreel-v2-720.mp4 3.7 MB
+  showreelLarge: 20 * MB, // showreel-v2-1080.mp4 8.0 MB
   publicTotal: 60 * MB, // measured 54 MB
 };
 
@@ -66,8 +66,8 @@ const rows = [
   ["Fonts referenced (WOFF2, all subsets)", fontBytes, BUDGETS.fontsTotal, `${fonts.length} files`],
   ["First-screen media (preload=auto)", eagerBytes, BUDGETS.firstScreenMedia, eager.join(", ")],
   ["Largest service bird clip", birdMax, BUDGETS.perServiceClip, ""],
-  ["Showreel 720p", reel("showreel-720.mp4"), BUDGETS.showreelSmall, ""],
-  ["Showreel 1080p", reel("showreel-1080.mp4"), BUDGETS.showreelLarge, ""],
+  ["Showreel 720p", reel("showreel-v2-720.mp4"), BUDGETS.showreelSmall, ""],
+  ["Showreel 1080p", reel("showreel-v2-1080.mp4"), BUDGETS.showreelLarge, ""],
   ["public/ total", publicBytes, BUDGETS.publicTotal, `${pub.length} files`],
 ];
 const fmt = (b) => (b >= MB ? `${(b / MB).toFixed(1)} MB` : `${(b / KB).toFixed(1)} KB`);

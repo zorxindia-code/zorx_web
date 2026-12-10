@@ -43,6 +43,7 @@ next-env.d.ts
 # ZORX: the 80 MB 4K master showreel is not served by the site (it uses
 # public/videos/optimized/showreel-{1080,720}.mp4). Kept locally, out of Git/deploys.
 /assets-src/videos/showreel.mp4
+/assets-src/videos/Zorx Website video.mp4
 
 # the variable template is documentation, not a secret
 !.env.example
