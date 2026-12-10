@@ -249,7 +249,7 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
     id: "replica",
     title: "Replica Gallery",
     // Supplied mockups (2026-12-10), web copies of assets-src/mockups/REPLICA.
-    image: { src: "/images/work/replica-gallery/01-noodle-replica.webp", width: 2000, height: 1250 },
+    image: { src: "/images/work/replica-gallery/replica-thumbnail.webp", width: 1600, height: 1000 },
     logo: { src: "/clients/replica-gallery.webp", width: 258, height: 62 },
     slug: "replica-gallery",
     published: true,
