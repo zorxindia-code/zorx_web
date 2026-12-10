@@ -96,8 +96,8 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
   {
     id: "boat",
     title: "Boat Seafood Restaurant",
-    // Supplied 2026-12-10 (public/images/work/boat-seafood/): the card image, and
-    // three brand mockups (web copies of assets-src/mockups/BOAT).
+    // Supplied 2026-12-10 (public/images/work/boat-seafood/): the card image
+    // (BOAT-thmbnail.jpg) and the gallery, boat-1 … boat-7 in the client's order.
     image: { src: "/images/work/boat-seafood/BOAT-thmbnail.jpg", width: 1600, height: 1000 },
     logo: { src: "/clients/boat.webp", width: 97, height: 105 },
     slug: "boat-seafood-restaurant",
@@ -110,34 +110,71 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       services: ["Branding", "Website", "Graphic design", "Digital Marketing"],
       description: null,
       website: "https://boatseafood.com/",
-      // Editorial captions for the supplied mockups (draft copy, 2026-12-10).
+      // Editorial captions written from the supplied mockups (draft copy, 2026-12-10).
       chapters: [
         {
           id: "identity",
           label: "Brand identity",
           title: "A seafood brand, set afloat.",
           description:
-            "A sailboat whose hull is a fish, a refined serif wordmark and a deep navy with sea-turquoise — here on a tissue box with a wave-cut opening and the restaurant's web address.",
+            "A sailboat whose hull is a fish, paired with a refined serif wordmark and set in deep navy — a mark that says sea and seafood at a glance.",
         },
         {
-          id: "bag",
-          label: "Carrier bag",
+          id: "venue",
+          label: "Signage",
+          title: "A name on the waterfront.",
+          description:
+            "The round navy sign carries the mark over the restaurant's seafront terrace, introducing the brand where guests arrive.",
+        },
+        {
+          id: "uniforms",
+          label: "Uniforms",
+          title: "Dressed for the service.",
+          description:
+            "Navy and sand uniforms for the front-of-house team — striped ties, wave-striped aprons and the sailboat mark on every collar.",
+        },
+        {
+          id: "packaging",
+          label: "Takeaway packaging",
           title: "The sea, carried home.",
           description:
-            "A kraft carrier bag with the navy logo and bold wave stripes along its base, plus a QR code that links back to the restaurant.",
+            "A kraft carrier bag with bold wave stripes and a QR code, and a navy gable box with a matching kraft bowl — the identity in every order.",
         },
         {
-          id: "takeaway",
-          label: "Takeaway packaging",
-          title: "Every order, on brand.",
+          id: "campaign",
+          label: "Launch campaign",
+          title: "Counting down to opening.",
           description:
-            "A navy gable box edged with white waves and a kraft food bowl banded in the same line — takeaway packaging that keeps the identity in every order.",
+            "A countdown series for social media, with each number shaped from seafood — lobster, mussels and prawn — on the brand's sea-turquoise.",
+        },
+        {
+          id: "pattern",
+          label: "Brand pattern",
+          title: "Waves, nets and the catch.",
+          description:
+            "A line-drawn pattern of boats, anchors, fish and shells in turquoise, brought to the tables as part of the dining room.",
+        },
+        {
+          id: "details",
+          label: "Brand details",
+          title: "Down to the last detail.",
+          description:
+            "Even the tissue box carries the brand — a wave-cut opening, the mark and the restaurant's web address.",
         },
       ],
       gallery: [
-      { type: "image", src: "/images/work/boat-seafood/01-tissue-box.webp", width: 2000, height: 1250, alt: "Navy BOAT tissue box with a wave-shaped opening and boatseafood.com, on the shoreline", chapter: "identity" },
-      { type: "image", src: "/images/work/boat-seafood/02-carrier-bag.webp", width: 1500, height: 2000, alt: "Kraft BOAT carrier bag with the navy logo, wave stripes and a QR code, carried along a seafront", chapter: "bag" },
-      { type: "image", src: "/images/work/boat-seafood/03-takeaway-box.webp", width: 1500, height: 2000, alt: "Navy BOAT takeaway box with white waves beside a kraft food bowl and wooden cutlery", chapter: "takeaway" },
+      { type: "image", src: "/images/work/boat-seafood/boat-1.png", width: 1600, height: 1000, alt: "BOAT Seafood Restaurant logo — a sailboat with a fish-shaped hull — in white on navy", chapter: "identity" },
+      { type: "image", src: "/images/work/boat-seafood/boat-2.jpg", width: 1600, height: 1000, alt: "Seafront restaurant terrace at sunset with the round navy BOAT sign", chapter: "venue" },
+      { type: "image", src: "/images/work/boat-seafood/boat-3.png", width: 1600, height: 1000, alt: "BOAT restaurant team in navy and sand uniforms with striped ties and aprons", chapter: "uniforms" },
+      {
+        type: "image", src: "/images/work/boat-seafood/boat-4.1.webp", width: 1500, height: 2000,
+        alt: "Kraft BOAT carrier bag with the navy logo, wave stripes and a QR code, carried along a seafront",
+        beside: { src: "/images/work/boat-seafood/boat-4.2.webp", width: 1500, height: 2000, alt: "Navy BOAT takeaway box with white waves beside a kraft food bowl and wooden cutlery" },
+        chapter: "packaging",
+      },
+      { type: "image", src: "/images/work/boat-seafood/boat-5.png", width: 1600, height: 1000, alt: "Three BOAT countdown posts — 1, 2 and 3 days to go — with numbers made of lobster, mussels and prawn", chapter: "campaign" },
+      { type: "image", src: "/images/work/boat-seafood/boat-6.png", width: 1600, height: 1000, alt: "Turquoise table top with BOAT's line-drawn pattern of boats, anchors, fish and shells", chapter: "pattern" },
+      { type: "image", src: "/images/work/boat-seafood/boat-7.webp", width: 2000, height: 1250, alt: "Navy BOAT tissue box with a wave-shaped opening and boatseafood.com, on the shoreline", chapter: "details" },
       ],
       placeholderColors: ["#133a4f", "#78b9bf"], // the design's blocks (only while a gallery is empty)
     },
