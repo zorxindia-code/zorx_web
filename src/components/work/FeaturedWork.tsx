@@ -109,18 +109,23 @@ function ProjectCard({ project, href }: { project: FeaturedProject; href: string
             className="zorx-work-image"
           />
         ) : (
-          // Temporary placeholder: the client's own logo, faint, on a dark panel.
-          <div className="zorx-work-placeholder" aria-hidden="true">
-            <Image
-              src={project.logo.src}
-              alt=""
-              width={project.logo.width}
-              height={project.logo.height}
-              unoptimized
-              loading="lazy"
-              className="zorx-work-placeholder-logo"
-              style={{ "--h": project.logo.height } as CSSProperties}
-            />
+          // Temporary placeholder: the client's own logo, faint, on a dark panel —
+          // or, with no artwork at all yet, "Coming soon".
+          <div className="zorx-work-placeholder" aria-hidden={project.logo ? true : undefined}>
+            {project.logo ? (
+              <Image
+                src={project.logo.src}
+                alt=""
+                width={project.logo.width}
+                height={project.logo.height}
+                unoptimized
+                loading="lazy"
+                className="zorx-work-placeholder-logo"
+                style={{ "--h": project.logo.height } as CSSProperties}
+              />
+            ) : (
+              <span className="zorx-work-soon">Coming soon</span>
+            )}
           </div>
         )}
         {href && (

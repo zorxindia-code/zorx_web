@@ -14,3 +14,11 @@ Originals kept out of `public/`, so they are never served or shipped with the si
 | `screens/*` | Design reference screenshots | — |
 | `fonts/Outfit/static/*` | Static Outfit cuts (the site uses the variable font) | — |
 | `fonts/Outfit/Outfit-VariableFont_wght.{ttf,woff2}`, `OFL.txt` | The supplied variable font (TTF, the source) and its lossless WOFF2 re-packaging | read at build time by `next/font/local` (`src/components/services/font.ts`), which serves a fingerprinted copy — so not in `public/` |
+
+## mockups/ (2026-12-10)
+
+Original client mockups, unchanged (moved out of `public/MOCKUPS/`, 99 MB):
+`YEET RESTO CAFE/` (6 JPG) and `REPLICA/` (11 PNG, fully opaque). The site serves
+WebP copies (2000 px long side, quality 82) from `public/images/work/{slug}/`,
+listed in `src/config/work.ts`. Not used: `replica brand mockup-02.png` (brushes —
+near-duplicate of the tweezers close-up).

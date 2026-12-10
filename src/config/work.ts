@@ -29,6 +29,22 @@ export interface ProjectMedia {
   alt: string;
   /** Video only: the still shown before (and instead of) playback. */
   poster?: string;
+  /** The story chapter this item belongs to (`ProjectPageContent.chapters` id).
+   *  Consecutive items with the same chapter share one caption. */
+  chapter?: string;
+}
+
+/**
+ * A chapter of the project's story: the caption shown beside the gallery while
+ * its media is in view (desktop), or under its media (phones). Editorial copy —
+ * describe only what the artwork shows; no results, figures or claims.
+ */
+export interface ProjectChapter {
+  id: string;
+  /** Small category line above the title, e.g. "Brand identity". */
+  label?: string;
+  title: string;
+  description: string;
 }
 
 export interface ProjectPageContent {
@@ -45,6 +61,8 @@ export interface ProjectPageContent {
   /** Images and videos in order. The design's first item is portrait 3 : 4
    *  (export 1080 × 1440 or larger); the rest any ratio. */
   gallery: readonly ProjectMedia[];
+  /** Optional story captions, keyed from `gallery[].chapter`. */
+  chapters?: readonly ProjectChapter[];
   /** Colours of the layout blocks shown while the gallery is empty (non-indexable
    *  builds only). */
   placeholderColors?: readonly string[];
@@ -58,8 +76,9 @@ export interface FeaturedProject {
   /** Full project name (homepage card, page title, metadata). */
   title: string;
   image: WorkImage | null;
-  /** Client logo shown on the homepage placeholder (white on transparent). */
-  logo: WorkImage;
+  /** Client logo shown on the homepage placeholder while `image` is null
+   *  (white on transparent); null: a plain "Coming soon" panel. */
+  logo: WorkImage | null;
   /** URL segment: /work/{slug}. */
   slug: string;
   /** Live, linked and indexed only when true — and only with real content. */
@@ -70,8 +89,6 @@ export interface FeaturedProject {
   page?: ProjectPageContent;
 }
 
-const EMPTY_PAGE: ProjectPageContent = { year: null, services: [], description: null, website: null, gallery: [] };
-
 export const FEATURED_WORK: readonly FeaturedProject[] = [
   {
     id: "boat",
@@ -79,7 +96,7 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
     image: null,
     logo: { src: "/clients/boat.webp", width: 97, height: 105 },
     slug: "boat-seafood-restaurant",
-    published: false,
+    published: false, // no project artwork yet
     page: {
       displayTitle: "BOAT",
       // Year and services as on the approved page design (2026-11-19); website
@@ -93,33 +110,152 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
     },
   },
   {
-    id: "pressd",
-    title: "Press'd Cafe",
-    image: null,
-    logo: { src: "/clients/pressd-cafe.webp", width: 238, height: 77 },
-    slug: "pressd-cafe",
-    published: false,
-    page: EMPTY_PAGE,
+    id: "yeet",
+    title: "Yeet Resto Cafe",
+    // Supplied mockups (2026-12-10), web copies of assets-src/mockups/YEET RESTO CAFE.
+    image: { src: "/images/work/yeet-resto-cafe/01-logo.webp", width: 2000, height: 1250 },
+    logo: null,
+    slug: "yeet-resto-cafe",
+    published: true,
+    page: {
+      displayTitle: "YEET",
+      year: null,
+      services: [],
+      description: null,
+      website: null,
+      // Editorial captions for the supplied mockups (draft copy, 2026-12-10).
+      chapters: [
+        {
+          id: "identity",
+          label: "Brand identity",
+          title: "A bold identity, built to stand out.",
+          description:
+            "Chunky, playful lettering in red and white gives YEET RESTO CAFE a mark with appetite — loud, friendly and instantly recognisable.",
+        },
+        {
+          id: "website",
+          label: "Website",
+          title: "Digital that feels delicious.",
+          description:
+            "The brand's personality carried online: a website designed for desktop and mobile, led by bold food imagery and a simple invitation — Cravings? YEET it.",
+        },
+        {
+          id: "packaging",
+          label: "Packaging",
+          title: "Branding beyond the screen.",
+          description:
+            "On the takeaway bag the logo is joined by a set of hand-drawn food icons, so every order leaves the counter carrying the brand.",
+        },
+        {
+          id: "business-card",
+          label: "Business card",
+          title: "Small details. Strong impressions.",
+          description:
+            "A die-cut business card that takes its shape from the logo's distinctive E — a compact, memorable piece of the identity.",
+        },
+        {
+          id: "stationery",
+          label: "Stationery",
+          title: "Consistency in every detail.",
+          description:
+            "A clean letterhead that carries the identity into everyday correspondence, framed by the same playful food icons.",
+        },
+      ],
+      gallery: [
+      { type: "image", src: "/images/work/yeet-resto-cafe/01-logo.webp", width: 2000, height: 1250, alt: "Yeet Resto Cafe logo in raised red and white lettering on red", chapter: "identity" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/02-website-laptop.webp", width: 2000, height: 1250, alt: "Yeet Resto Cafe website home page on a laptop", chapter: "website" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/03-website-phone.webp", width: 2000, height: 1250, alt: "Yeet Resto Cafe website on a phone held in hand", chapter: "website" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/04-takeaway-bag.webp", width: 1720, height: 2000, alt: "White Yeet Resto Cafe takeaway bag with the logo and food icons", chapter: "packaging" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/05-business-cards.webp", width: 2000, height: 1251, alt: "Yeet Resto Cafe business cards, front and back", chapter: "business-card" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/06-letterhead.webp", width: 1413, height: 2000, alt: "Yeet Resto Cafe letterhead beside a burger and fries", chapter: "stationery" },
+      ],
+    },
   },
   {
-    id: "harven",
-    title: "Harven",
-    image: null,
-    logo: { src: "/clients/harven.webp", width: 219, height: 71 },
-    slug: "harven",
-    published: false,
-    page: EMPTY_PAGE,
+    id: "replica",
+    title: "Replica Gallery",
+    // Supplied mockups (2026-12-10), web copies of assets-src/mockups/REPLICA.
+    image: { src: "/images/work/replica-gallery/01-noodle-replica.webp", width: 2000, height: 1250 },
+    logo: { src: "/clients/replica-gallery.webp", width: 258, height: 62 },
+    slug: "replica-gallery",
+    published: true,
+    page: {
+      year: null,
+      services: [],
+      description: null,
+      website: null,
+      // Editorial captions for the supplied mockups (draft copy, 2026-12-10).
+      chapters: [
+        {
+          id: "craft",
+          label: "Brand identity",
+          title: "The craft, made visible.",
+          description:
+            "An identity for a studio of custom-made food replicas — a confident wordmark and a plate-inspired symbol, set in a deep, appetising red.",
+        },
+        {
+          id: "team",
+          label: "Uniforms",
+          title: "A brand the team wears.",
+          description:
+            "Polos, aprons and caps put the symbol and wordmark where the work happens, giving the studio a uniform as considered as its pieces.",
+        },
+        {
+          id: "tools",
+          label: "Studio tools",
+          title: "Signed on every tool.",
+          description:
+            "From the toolbox to the finest tweezers, the symbol marks the instruments of the craft — quiet, precise branding at the scale of the detail.",
+        },
+        {
+          id: "stationery",
+          label: "Stationery",
+          title: "Print with presence.",
+          description:
+            "Business cards and letterhead in cream and red carry the identity into every introduction, with the same warmth as the studio's work.",
+        },
+        {
+          id: "social",
+          label: "Social media",
+          title: "A message worth sharing.",
+          description:
+            "A social series built on one clear line — Don't dump your precious food anymore — presenting replicas as the lasting way to show food.",
+        },
+      ],
+      gallery: [
+      { type: "image", src: "/images/work/replica-gallery/01-noodle-replica.webp", width: 2000, height: 1250, alt: "A food replica bowl of noodles being detailed with a fine brush, Replica Gallery wordmark", chapter: "craft" },
+      { type: "image", src: "/images/work/replica-gallery/02-plate.webp", width: 2000, height: 1250, alt: "Plate of noodles held up to show the Replica Gallery mark on its base", chapter: "craft" },
+      { type: "image", src: "/images/work/replica-gallery/03-polo.webp", width: 1500, height: 2000, alt: "Red polo shirt with the Replica Gallery logo", chapter: "team" },
+      { type: "image", src: "/images/work/replica-gallery/04-apron.webp", width: 1500, height: 2000, alt: "Red apron with the Replica Gallery symbol on the pocket, holding brushes", chapter: "team" },
+      { type: "image", src: "/images/work/replica-gallery/06-caps.webp", width: 2000, height: 1250, alt: "Two Replica Gallery caps, red and cream", chapter: "team" },
+      { type: "image", src: "/images/work/replica-gallery/05-toolbox.webp", width: 2000, height: 1250, alt: "Red Replica Gallery toolbox carried by hand", chapter: "tools" },
+      { type: "image", src: "/images/work/replica-gallery/10-tweezers.webp", width: 1500, height: 2000, alt: "Steel tweezers engraved with the Replica Gallery symbol", chapter: "tools" },
+      { type: "image", src: "/images/work/replica-gallery/07-business-cards.webp", width: 1500, height: 2000, alt: "Replica Gallery business cards on red fabric", chapter: "stationery" },
+      { type: "image", src: "/images/work/replica-gallery/08-letterhead.webp", width: 1500, height: 2000, alt: "Replica Gallery letterhead held in hand", chapter: "stationery" },
+      { type: "image", src: "/images/work/replica-gallery/09-social-posts.webp", width: 2000, height: 1250, alt: "Three Replica Gallery social media posts", chapter: "social" },
+      ],
+    },
   },
   {
-    id: "cravo",
-    title: "Cravo - Resto Cafe",
+    id: "catbo",
+    title: "Catbo",
     image: null,
-    logo: { src: "/clients/crav.webp", width: 213, height: 87 },
-    slug: "cravo-resto-cafe",
+    logo: null, // no Catbo artwork supplied yet: "Coming soon" card, no page
+    slug: "catbo",
     published: false,
-    page: EMPTY_PAGE,
   },
 ];
+
+/**
+ * Retired from the portfolio (2026-12-10) — kept for reference, not shown or
+ * routed. Their client logos stay in /clients (used by the client carousel).
+ * None was ever published, so no live URL changes.
+ */
+export const RETIRED_WORK = [
+  { id: "pressd", title: "Press'd Cafe", slug: "pressd-cafe" },
+  { id: "harven", title: "Harven", slug: "harven" },
+  { id: "cravo", title: "Cravo - Resto Cafe", slug: "cravo-resto-cafe" },
+] as const;
 
 /** "View all projects" destination — null until a projects page exists (shown, not linked). */
 export const ALL_PROJECTS_HREF: string | null = null;

@@ -6,7 +6,9 @@ import { ASSETS } from "@/config/brand";
 import { CONTACT_HREF } from "@/config/contact";
 import { INDEXABLE } from "@/config/seo";
 import { nextProject, projectPath, type ProjectWithPage } from "@/lib/work/projects";
+import type { ProjectChapter, ProjectMedia } from "@/config/work";
 import { BackHomeLink } from "./BackHomeLink";
+import { ProjectStory } from "./ProjectStory";
 import { ProjectVideo } from "./ProjectVideo";
 import "./ProjectPage.css";
 
@@ -52,6 +54,8 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
   const external = !!CONTACT_HREF && /^https?:/.test(CONTACT_HREF);
   const blocks = slots && page.gallery.length === 0;
   const colors = page.placeholderColors?.length ? page.placeholderColors : BLOCK_COLORS;
+  const groups = chapterGroups(page.gallery, page.chapters);
+  const told = groups.some((g) => g.chapter);
 
   return (
     <div className={`zorx-project ${servicesFont.variable}`}>
@@ -133,6 +137,8 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
               )}
             </div>
 
+            {told && page.chapters && <ProjectStory chapters={page.chapters} />}
+
             <nav className="zorx-project-nav" aria-label="Project navigation">
               {next ? (
                 <Link href={projectPath(next)} prefetch className="zorx-project-link zorx-project-next zorx-cta-host">
@@ -163,26 +169,41 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
           {/* media scrolling up under the fixed header fades into black (top only) */}
           <div className="zorx-project-fade" aria-hidden="true" />
           <section className="zorx-project-gallery" aria-label={`${project.title} — project gallery`}>
-            {page.gallery.map((m, i) => (
-              <figure
-                key={m.src}
-                className="zorx-project-media"
-                style={{ aspectRatio: `${m.width} / ${m.height}` }}
-              >
-                {m.type === "video" ? (
-                  <ProjectVideo media={m} />
-                ) : (
-                  <Image
-                    src={m.src}
-                    alt={m.alt}
-                    width={m.width}
-                    height={m.height}
-                    sizes="(max-width: 1023px) calc(100vw - 2.5rem), min(26vw, 500px)"
-                    priority={i === 0}
-                  />
+            {groups.map(({ chapter, items }) => (
+              // one chapter's media, then its caption (shown under them on phones;
+              // on desktop the caption is read here, shown in the story panel)
+              <div key={items[0].src} className="zorx-project-group">
+                {items.map((m) => (
+                  <figure
+                    key={m.src}
+                    className="zorx-project-media"
+                    style={{ aspectRatio: `${m.width} / ${m.height}` }}
+                    data-chapter-media={chapter?.id}
+                  >
+                    {m.type === "video" ? (
+                      <ProjectVideo media={m} />
+                    ) : (
+                      <Image
+                        src={m.src}
+                        alt={m.alt}
+                        width={m.width}
+                        height={m.height}
+                        sizes="(max-width: 1023px) calc(100vw - 2.5rem), min(42vw, 810px)"
+                        priority={m === page.gallery[0]}
+                      />
+                    )}
+                  </figure>
+                ))}
+                {chapter && (
+                  <div className="zorx-project-caption">
+                    {chapter.label && <p className="zorx-project-caption-label">{chapter.label}</p>}
+                    <h2 className="zorx-project-caption-title">{chapter.title}</h2>
+                    <p className="zorx-project-caption-text">{chapter.description}</p>
+                  </div>
                 )}
-              </figure>
+              </div>
             ))}
+            {told && <span className="zorx-project-story-end" data-story-end="" aria-hidden="true" />}
             {blocks &&
               BLOCKS.map((ratio, i) => (
                 <div
@@ -198,4 +219,15 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
       </main>
     </div>
   );
+}
+
+/** Consecutive gallery items of the same chapter, with that chapter (if any). */
+function chapterGroups(gallery: readonly ProjectMedia[], chapters: readonly ProjectChapter[] = []) {
+  const groups: { chapter: ProjectChapter | null; items: ProjectMedia[] }[] = [];
+  for (const m of gallery) {
+    const prev = groups[groups.length - 1];
+    if (prev && m.chapter && prev.items[0].chapter === m.chapter) prev.items.push(m);
+    else groups.push({ chapter: chapters.find((c) => c.id === m.chapter) ?? null, items: [m] });
+  }
+  return groups;
 }

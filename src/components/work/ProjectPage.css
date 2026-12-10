@@ -206,6 +206,7 @@
 
 /* ------------------------------------------------------------- gallery */
 .zorx-project-gallery {
+  position: relative; /* for the story end marker */
   grid-column: 2;
   min-width: 0;
   display: grid;
@@ -224,6 +225,77 @@
 }
 .zorx-project-block {
   background: var(--block);
+}
+
+/* ------------------------------------------------------------- story captions */
+/* A chapter's media and caption: the media stay items of the gallery grid. */
+.zorx-project-group {
+  display: contents;
+}
+/* Desktop: the caption is read in place (screen readers, search) but shown in
+   the story panel beside the gallery; on phones it is shown here (below). */
+.zorx-project-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* type: small label · heading · description */
+.zorx-project-caption-label,
+.zorx-project-story-label {
+  margin: 0 0 1.1em;
+  font-size: max(11px, calc(12.5 * var(--u)));
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(232 245 255 / 0.55);
+}
+.zorx-project-caption-title,
+.zorx-project-story-title {
+  margin: 0 0 0.7em;
+  font-size: max(20px, calc(26 * var(--u)));
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.zorx-project-caption-text,
+.zorx-project-story-text {
+  margin: 0;
+  max-width: max(20rem, calc(420 * var(--u)));
+  line-height: 1.55;
+  color: rgb(232 245 255 / 0.78);
+}
+/* The panel: the flexible middle of the information column, between the
+   details and the bottom links — the chapter is centred in it. Every chapter is
+   stacked in one cell, each centred on its own, so the centre stays put whatever
+   the length; only the active one shows (ProjectStory). */
+.zorx-project-story {
+  flex: 1 1 auto;
+  display: grid;
+  align-items: center;
+  margin-block: calc(48 * var(--v)) calc(32 * var(--v));
+  max-width: max(22rem, calc(500 * var(--u)));
+}
+.zorx-project-story-layer {
+  grid-area: 1 / 1;
+}
+.zorx-project-story-layer:not([data-first]) {
+  opacity: 0;
+  visibility: hidden;
+}
+/* the gallery's foot: reached → the last chapter (ProjectStory) */
+.zorx-project-story-end {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
 }
 
 /* the top fade over the gallery column (desktop only, below) */
@@ -316,6 +388,26 @@
     padding: 0;
     gap: 12px;
   }
+  /* phones: no panel — each caption sits under its media, in the page flow */
+  .zorx-project-story {
+    display: none;
+  }
+  .zorx-project-caption {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    margin: 0.75rem 0 2rem;
+    max-width: 36rem;
+  }
+  .zorx-project-caption-title {
+    font-size: 1.25rem;
+  }
+  .zorx-project-caption-label {
+    font-size: 11px;
+  }
   .zorx-project-nav {
     order: 3;
     padding: 1.5rem 0 max(1.75rem, env(safe-area-inset-bottom));
@@ -397,7 +489,8 @@
 .zorx-project-nav {
   animation: zorx-project-fade 0.6s ease 0.5s both;
 }
-.zorx-project-media:first-child {
+.zorx-project-gallery > .zorx-project-media:first-child,
+.zorx-project-gallery > .zorx-project-group:first-child > .zorx-project-media:first-child {
   animation: zorx-project-rise 0.7s var(--ease) 0.18s both;
 }
 @media (prefers-reduced-motion: reduce) {
