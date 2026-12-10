@@ -37,8 +37,8 @@ export function ProjectHeader() {
           src={ASSETS.logoWhite}
           alt="ZORX Interactive Agency"
           width={1920}
-          height={800}
-          sizes="(max-width: 1023px) 150px, 13vw"
+          height={774}
+          unoptimized // the supplied file as is: re-encoding would shift its Ice Blue
           priority
         />
       </Link>

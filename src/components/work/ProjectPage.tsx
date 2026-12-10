@@ -70,17 +70,6 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
                   </p>
                 )
               )}
-              {project.logo && (
-                // the client's own logo (light version, as on the homepage)
-                <Image
-                  className="zorx-project-logo-client"
-                  src={project.logo.src}
-                  alt={`${project.title} logo`}
-                  width={project.logo.width}
-                  height={project.logo.height}
-                  sizes="220px"
-                />
-              )}
               {page.services.length > 0 ? (
                 <ul className="zorx-project-services" aria-label="Services">
                   {page.services.map((s) => (

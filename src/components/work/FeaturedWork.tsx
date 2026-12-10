@@ -81,6 +81,7 @@ export default function FeaturedWork({
           <li
             key={project.id}
             className="zorx-work-item"
+            data-project={project.id}
             data-reveal=""
             style={{ "--col": i % 2 } as CSSProperties}
           >

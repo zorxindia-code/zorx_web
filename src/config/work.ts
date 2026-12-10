@@ -96,27 +96,57 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
   {
     id: "boat",
     title: "Boat Seafood Restaurant",
-    image: null,
+    // Supplied 2026-12-10 (public/images/work/boat-seafood/): the card image, and
+    // three brand mockups (web copies of assets-src/mockups/BOAT).
+    image: { src: "/images/work/boat-seafood/BOAT-thmbnail.jpg", width: 1600, height: 1000 },
     logo: { src: "/clients/boat.webp", width: 97, height: 105 },
     slug: "boat-seafood-restaurant",
-    published: false, // no project artwork yet
+    published: true,
     page: {
       displayTitle: "BOAT",
       // Year and services as on the approved page design (2026-11-19); website
-      // supplied by ZORX (2026-11-19). Description and media still to come.
+      // supplied by ZORX (2026-11-19).
       year: "2026",
       services: ["Branding", "Website", "Graphic design", "Digital Marketing"],
       description: null,
       website: "https://boatseafood.com/",
-      gallery: [],
-      placeholderColors: ["#133a4f", "#78b9bf"], // the design's blocks
+      // Editorial captions for the supplied mockups (draft copy, 2026-12-10).
+      chapters: [
+        {
+          id: "identity",
+          label: "Brand identity",
+          title: "A seafood brand, set afloat.",
+          description:
+            "A sailboat whose hull is a fish, a refined serif wordmark and a deep navy with sea-turquoise — here on a tissue box with a wave-cut opening and the restaurant's web address.",
+        },
+        {
+          id: "bag",
+          label: "Carrier bag",
+          title: "The sea, carried home.",
+          description:
+            "A kraft carrier bag with the navy logo and bold wave stripes along its base, plus a QR code that links back to the restaurant.",
+        },
+        {
+          id: "takeaway",
+          label: "Takeaway packaging",
+          title: "Every order, on brand.",
+          description:
+            "A navy gable box edged with white waves and a kraft food bowl banded in the same line — takeaway packaging that keeps the identity in every order.",
+        },
+      ],
+      gallery: [
+      { type: "image", src: "/images/work/boat-seafood/01-tissue-box.webp", width: 2000, height: 1250, alt: "Navy BOAT tissue box with a wave-shaped opening and boatseafood.com, on the shoreline", chapter: "identity" },
+      { type: "image", src: "/images/work/boat-seafood/02-carrier-bag.webp", width: 1500, height: 2000, alt: "Kraft BOAT carrier bag with the navy logo, wave stripes and a QR code, carried along a seafront", chapter: "bag" },
+      { type: "image", src: "/images/work/boat-seafood/03-takeaway-box.webp", width: 1500, height: 2000, alt: "Navy BOAT takeaway box with white waves beside a kraft food bowl and wooden cutlery", chapter: "takeaway" },
+      ],
+      placeholderColors: ["#133a4f", "#78b9bf"], // the design's blocks (only while a gallery is empty)
     },
   },
   {
     id: "yeet",
     title: "Yeet Resto Cafe",
     // Supplied mockups (2026-12-10), web copies of assets-src/mockups/YEET RESTO CAFE.
-    image: { src: "/images/work/yeet-resto-cafe/01-logo.webp", width: 2000, height: 1250 },
+    image: { src: "/images/work/yeet-resto-cafe/yeet-thumbnail.jpg", width: 1600, height: 1001 }, // dedicated thumbnail
     // cut from 01-logo.webp (its red ground removed; the logo's own colours kept)
     logo: { src: "/clients/yeet-resto-cafe.webp", width: 484, height: 240 },
     slug: "yeet-resto-cafe",
@@ -139,31 +169,24 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
         },
         {
           id: "website",
-          label: "Website",
+          label: "Website design",
           title: "Digital that feels delicious.",
           description:
-            "The brand's personality carried online: a website designed for desktop and mobile, led by bold food imagery and a simple invitation — Cravings? YEET it.",
+            "A responsive website that brings the YEET brand online — bold food imagery and clear layouts, designed for desktop and mobile alike.",
         },
         {
           id: "packaging",
-          label: "Packaging",
+          label: "Packaging design",
           title: "Branding beyond the screen.",
           description:
-            "On the takeaway bag the logo is joined by a set of hand-drawn food icons, so every order leaves the counter carrying the brand.",
-        },
-        {
-          id: "business-card",
-          label: "Business card",
-          title: "Small details. Strong impressions.",
-          description:
-            "A die-cut business card that takes its shape from the logo's distinctive E — a compact, memorable piece of the identity.",
+            "The identity carried into physical packaging: on the takeaway bag the logo is joined by hand-drawn food icons, so every order leaves carrying the brand.",
         },
         {
           id: "stationery",
-          label: "Stationery",
+          label: "Business stationery",
           title: "Consistency in every detail.",
           description:
-            "A clean letterhead and red envelopes carry the identity into everyday correspondence, framed by the same playful food icons.",
+            "A die-cut business card shaped by the logo's E, a clean letterhead and red envelopes — the brand kept consistent in everyday business communication.",
         },
         {
           id: "cups",
@@ -178,7 +201,7 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       { type: "image", src: "/images/work/yeet-resto-cafe/02-website-laptop.webp", width: 2000, height: 1250, alt: "Yeet Resto Cafe website home page on a laptop", chapter: "website" },
       { type: "image", src: "/images/work/yeet-resto-cafe/03-website-phone.webp", width: 2000, height: 1250, alt: "Yeet Resto Cafe website on a phone held in hand", chapter: "website" },
       { type: "image", src: "/images/work/yeet-resto-cafe/04-takeaway-bag.webp", width: 1720, height: 2000, alt: "White Yeet Resto Cafe takeaway bag with the logo and food icons", chapter: "packaging" },
-      { type: "image", src: "/images/work/yeet-resto-cafe/05-business-cards.webp", width: 2000, height: 1251, alt: "Yeet Resto Cafe business cards, front and back", chapter: "business-card" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/05-business-cards.webp", width: 2000, height: 1251, alt: "Yeet Resto Cafe business cards, front and back", chapter: "stationery" },
       { type: "image", src: "/images/work/yeet-resto-cafe/06-letterhead.webp", width: 1413, height: 2000, alt: "Yeet Resto Cafe letterhead beside a burger and fries", chapter: "stationery" },
       { type: "image", src: "/images/work/yeet-resto-cafe/07-envelopes.webp", width: 2000, height: 1251, alt: "Red and yellow Yeet Resto Cafe envelopes on a red grid", chapter: "stationery" },
       { type: "image", src: "/images/work/yeet-resto-cafe/08-juice-cups.webp", width: 2000, height: 1250, alt: "Two iced drinks in clear cups printed with the Yeet logo and a “made with pure love” badge", chapter: "cups" },
@@ -276,10 +299,78 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
   {
     id: "catbo",
     title: "Catbo",
-    image: null,
-    logo: null, // no Catbo artwork supplied yet: "Coming soon" card, no page
+    // Supplied 2026-12-10 (public/images/work/catbo/). Catbo is BOAT Seafood
+    // Restaurant's brand mascot (catbo-2, -7, -8 carry the BOAT logo).
+    image: { src: "/images/work/catbo/catbo-web-thumbnail.jpg", width: 1600, height: 1000 },
+    // the CATBO wordmark of catbo-1.jpg in white (its navy-on-cream turned to white on transparent)
+    logo: { src: "/clients/catbo.webp", width: 441, height: 120 },
     slug: "catbo",
-    published: false,
+    published: true,
+    page: {
+      displayTitle: "CATBO",
+      year: "2026",
+      // What the supplied mockups show ZORX made; confirm with the team.
+      services: ["Mascot design", "Character branding", "Merchandise", "Print design"],
+      description: null,
+      website: null,
+      // Editorial captions for the supplied mockups (draft copy, 2026-12-10).
+      // Not shown: catbo-3 ("360 View" — a slide holding a 360.mp4 placeholder)
+      // and catbo-9 ("Animated Series" — an empty video frame): their videos
+      // were not supplied.
+      chapters: [
+        {
+          id: "identity",
+          label: "Logotype",
+          title: "A name with a twist.",
+          description:
+            "A heavy, playful CATBO wordmark in deep navy, its B carrying a small sail — a nod to the restaurant the mascot belongs to.",
+        },
+        {
+          id: "mascot",
+          label: "Brand mascot",
+          title: "Meet Catbo.",
+          description:
+            "A fluffy blue-and-white cat in a sailor's scarf, created as the mascot of BOAT Seafood Restaurant — with an appetite for fish to match the menu.",
+        },
+        {
+          id: "merch",
+          label: "Merchandise & installations",
+          title: "Out in the world.",
+          description:
+            "The character brought off the screen: a life-size Catbo standing beside a CATBO sign outdoors, and a die-cut keychain small enough to take home.",
+        },
+        {
+          id: "tables",
+          label: "In the restaurant",
+          title: "A host at every table.",
+          description:
+            "Catbo standees on the tables — lounging behind a Reserved sign with a QR code for reservations, and holding up the QR menu: So, what are we having?",
+        },
+        {
+          id: "cards",
+          label: "Print",
+          title: "The king of the deck.",
+          description:
+            "A playing-card-style offer card with Catbo as the king, printed with the BOAT logo and a 20% discount for the guest's next visit.",
+        },
+      ],
+      gallery: [
+      { type: "image", src: "/images/work/catbo/catbo-1.jpg", width: 1600, height: 1000, alt: "The CATBO wordmark in navy on cream, its B carrying a small sail", chapter: "identity" },
+      { type: "image", src: "/images/work/catbo/catbo-2.jpg", width: 1600, height: 1000, alt: "Catbo, the blue cat mascot of BOAT Seafood Restaurant, licking its lips and dreaming of fish", chapter: "mascot" },
+      {
+        type: "image",
+        src: "/images/work/catbo/catbo-4.jpg",
+        width: 752,
+        height: 1003,
+        alt: "A life-size Catbo figure standing beside a CATBO sign on a sunny street",
+        chapter: "merch",
+        beside: { src: "/images/work/catbo/catbo-5.jpg", width: 752, height: 1003, alt: "A die-cut Catbo keychain held up against navy" },
+      },
+      { type: "image", src: "/images/work/catbo/catbo-6.jpg", width: 1600, height: 1000, alt: "A Catbo table standee lounging behind a Reserved sign with a reservations QR code", chapter: "tables" },
+      { type: "image", src: "/images/work/catbo/catbo-7.jpg", width: 1600, height: 1000, alt: "A Catbo table standee holding the QR menu: So, what are we having?", chapter: "tables" },
+      { type: "image", src: "/images/work/catbo/catbo-8.jpg", width: 1600, height: 1000, alt: "A BOAT offer card in playing-card style with Catbo as the king and 20% off", chapter: "cards" },
+      ],
+    },
   },
 ];
 

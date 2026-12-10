@@ -24,7 +24,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  *   02  scroll                      bird grows (still flapping); white contracts to the O
  *   03  scroll                      bird settles and becomes the O (o.png)
  *   04  scroll                      Z from the left + X from the right, identical motion
- *   05  scroll                      INTERACTIVE AGENCY (one text element)
+ *   05  scroll                      INTERACTIVE AGENCY (the logo's own band)
  *   06  scroll                      logo → Z | showreel | X
  *
  * After loading nothing moves on its own; the user's scroll drives every frame.
@@ -247,7 +247,7 @@ export default function ZorxExperience() {
             src={ASSETS.logoWhite}
             alt="ZORX — Interactive Agency"
             width={1920}
-            height={800}
+            height={774}
             unoptimized
             className="h-auto w-full max-w-xl"
           />

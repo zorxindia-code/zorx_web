@@ -10,9 +10,6 @@ interface Props {
   taglineRef: Ref<HTMLDivElement>;
 }
 
-/** Tagline metrics in lockup px (band rows 690–800 of the 1920-wide lockup). */
-const TAGLINE = { x: -9.5, baseline: 94.5, size: 119, length: 1932 } as const;
-
 // Supplied artwork is served untouched (re-encoding would shift the Ice Blue).
 // Low fetch priority: the loader video must win the bandwidth race.
 const art = { unoptimized: true, draggable: false, loading: "eager", fetchPriority: "low" } as const;
@@ -41,16 +38,19 @@ export function ZorxLogoReveal({ frameRef, artRef, zRef, xRef, taglineRef }: Pro
       </div>
 
       {/*
-        INTERACTIVE AGENCY — one text element. Drawn in the official lockup's
-        tagline band (1920 × 110 lockup px): cap-height and full-width tracking
-        match zorx-logo-white.png, without that file's second, cropped text row.
+        INTERACTIVE AGENCY — the official lockup's own tagline band (rows
+        683–773 of zorx-logo-ice.png), unchanged: same lettering, same Ice Blue
+        as the logo everywhere else on the site.
       */}
       <div ref={taglineRef} className="zorx-abs zorx-tagline">
-        <svg viewBox="0 0 1920 110" preserveAspectRatio="none" role="img" aria-label="Interactive Agency">
-          <text x={TAGLINE.x} y={TAGLINE.baseline} fontSize={TAGLINE.size} textLength={TAGLINE.length} lengthAdjust="spacing">
-            INTERACTIVE AGENCY
-          </text>
-        </svg>
+        <Image
+          {...art}
+          src={ASSETS.logoTagline.src}
+          width={ASSETS.logoTagline.width}
+          height={ASSETS.logoTagline.height}
+          alt="Interactive Agency"
+          className="h-full w-full"
+        />
       </div>
     </>
   );

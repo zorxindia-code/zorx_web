@@ -18,7 +18,12 @@ export const ASSETS = {
   x: "/logo/x.png",
 
   /** Official lockups (regular brand usage). */
-  logoWhite: "/logo/zorx-logo-white.png",
+  /** The official lockup, supplied 2026-12-10: Ice Blue #E9F5FF squares and
+   *  INTERACTIVE AGENCY, the bird cut out (transparent), 1920×774. Used for
+   *  every full ZORX logo on the site (served untouched — no re-encoding). */
+  logoWhite: "/logo/zorx-logo-ice.png",
+  /** Its INTERACTIVE AGENCY band (rows 683–773), cut unchanged — the intro's tagline. */
+  logoTagline: { src: "/logo/derived/tagline-ice.png", width: 1920, height: 91 },
   logoBlack: "/logo/zorx-logo-black.png",
   logoWhiteSymbol: "/logo/zorx-logo-white-without-text.png",
   logoBlackSymbol: "/logo/zorx-logo-black-without-text.png",
@@ -79,14 +84,14 @@ export const GEOMETRY = {
   oSize: 739,
   oBird: { x: 120, y: 237, w: 516 }, // transparent cut-out, px in o.png
 
-  /** Official lockup (zorx-logo-white.png, 1920×800). */
+  /** Official lockup (zorx-logo-ice.png, 1920×774). */
   lockup: {
     width: 1920,
     square: 611,
     gap: 45,
     /** "INTERACTIVE AGENCY" band, rows in the 1920-wide lockup */
-    taglineTop: 690,
-    taglineBottom: 800,
+    taglineTop: 683,
+    taglineBottom: 774,
   },
 
   /** landing_showreel.jpeg (1600×900) — the exact showreel composition. */
@@ -114,8 +119,8 @@ export const TUNING = {
   logoLockupVw: { mobile: 0.86, desktop: 0.52 },
   /** Logo squares are at least this much larger than in the showreel, so Z/X shrink. */
   logoOverShowreel: 1.3,
-  /** Tagline opacity — present, but never louder than the logo. */
-  taglineOpacity: 0.78,
+  /** Tagline opacity — 1: exactly the logo's own colour, as everywhere else. */
+  taglineOpacity: 1,
   /** Intro field colour: the exact Ice Blue of z.png / o.png / x.png (233,245,255). */
   introBg: "#E9F5FF",
   introIce: "#E9F5FF",

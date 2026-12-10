@@ -152,6 +152,11 @@
   }
 }
 
+/* Catbo's thumbnail is cream: its VIEW PROJECT label (text + arrow) is black. */
+.zorx-work-item[data-project="catbo"] .zorx-work-view {
+  color: #000;
+}
+
 /* ---------------------------------------------------------------- button */
 .zorx-work-more {
   display: flex;
@@ -204,7 +209,7 @@
   position: absolute;
 }
 .zorx-work-index {
-  padding-top: calc(44 * var(--v) + max(8.5rem, calc(208 * var(--u))) * 0.42 + clamp(3.5rem, 7vw, 7.5rem));
+  padding-top: calc(44 * var(--v) + max(8.5rem, calc(208 * var(--u))) * 0.403 + clamp(3.5rem, 7vw, 7.5rem));
 }
 @media (max-width: 1023px) {
   .zorx-work-page .zorx-project-header {

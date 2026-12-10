@@ -176,22 +176,14 @@ html.zorx-locked body {
   user-select: none;
 }
 
-/* Tagline: one SVG <text> element, justified to the lockup width. */
+/* Tagline: the lockup's own INTERACTIVE AGENCY band (an image), lockup width. */
 .zorx-tagline {
   z-index: 20;
   visibility: hidden;
 }
-.zorx-tagline svg {
+.zorx-tagline img {
   display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-.zorx-tagline text {
-  font-family: var(--font-tagline), "Futura", "Avenir Next", ui-sans-serif, sans-serif;
-  font-weight: 500;
-  fill: var(--zorx-ice);
-  text-rendering: geometricPrecision;
+  user-select: none;
 }
 
 /*

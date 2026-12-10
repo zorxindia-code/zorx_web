@@ -72,9 +72,9 @@
 }
 .zorx-project-back,
 .zorx-project-talk {
-  /* baseline at y 122: 8.7 design px above the lockup's bottom (y 130.7), less
-     the line box's part under the baseline (0.23em) */
-  margin-bottom: calc(8.7 * var(--v) - 0.23em);
+  /* baseline at y 122: 5.85 design px above the lockup's bottom (y 127.85 —
+     208 × 774/1920 below y 44), less the line box's part under the baseline (0.23em) */
+  margin-bottom: calc(5.85 * var(--v) - 0.23em);
 }
 
 /* text links: Back to home, Let's talk, Next project, Visit website */
@@ -174,19 +174,6 @@
   font-size: var(--t-year);
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
-}
-/* client logo: under the year, its top level with the description / chapter */
-.zorx-project-logo-client {
-  grid-column: 1;
-  grid-row: 2;
-  align-self: start;
-  margin-top: calc(68 * var(--v));
-  width: auto;
-  height: auto;
-  max-width: min(calc(100% - 1.5rem), max(9rem, calc(200 * var(--u))));
-  max-height: max(4.5rem, calc(96 * var(--u)));
-  object-fit: contain;
-  object-position: left top;
 }
 .zorx-project-services {
   grid-column: 2;
@@ -419,11 +406,6 @@
     margin-top: 1.75rem !important;
     max-width: 36rem;
   }
-  .zorx-project-logo-client {
-    margin-top: 1.75rem;
-    max-width: min(calc(100% - 1rem), 10rem);
-    max-height: 4rem;
-  }
   .zorx-project-gallery {
     grid-column: 1;
     order: 2;
@@ -486,13 +468,9 @@
   }
   .zorx-project-year,
   .zorx-project-services,
-  .zorx-project-description,
-  .zorx-project-logo-client {
+  .zorx-project-description {
     grid-column: 1;
     grid-row: auto;
-  }
-  .zorx-project-logo-client {
-    margin-top: 0.25rem;
   }
   .zorx-project-nav {
     grid-template-columns: auto auto;
@@ -524,8 +502,7 @@
   animation: zorx-project-mask 0.75s var(--ease) 0.08s both;
 }
 .zorx-project-year,
-.zorx-project-services,
-.zorx-project-logo-client {
+.zorx-project-services {
   animation: zorx-project-rise 0.6s var(--ease) 0.22s both;
 }
 .zorx-project-services {

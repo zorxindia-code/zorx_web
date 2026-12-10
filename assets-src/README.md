@@ -28,3 +28,12 @@ Added later: `YEET RESTO CAFE/yeet juice.jpg` and `YEET MOCUP-13.jpg` (supplied 
 `public/images/work/yeet-resto-cafe/`, moved here) → `08-juice-cups.webp`,
 `07-envelopes.webp`. `public/clients/yeet-resto-cafe.webp` is the logo cut from
 `01-logo.webp` (red ground made transparent, the logo's colours unchanged, 240 px high).
+
+### Project folders supplied 2026-12-10 (served as they are, from `public/images/work/`)
+
+- `boat-seafood/BOAT-thmbnail.jpg` — BOAT card image. `mockups/BOAT/` (3 PNG, moved out of `public/`) → `01-tissue-box.webp`, `02-carrier-bag.webp`, `03-takeaway-box.webp` (01 trimmed of its 1 px transparent edge).
+- `yeet-resto-cafe/yeet-thumbnail.jpg` — YEET card image.
+- `catbo/catbo-web-thumbnail.jpg` (card), `catbo-1…8.jpg` (page). Not shown: `catbo-3.jpg`
+  (360 View slide with a "360.mp4" placeholder) and `catbo-9.jpg` (Animated Series slide with an
+  empty video frame) — their videos were not supplied.
+- `public/clients/catbo.webp` — the CATBO wordmark of `catbo-1.jpg`, navy turned white on transparent.
