@@ -14,7 +14,7 @@
  */
 let workOffset: number | null = null;
 
-const WORK = ".zorx-work";
+const WORK = ".zorx-work:not(.zorx-work-index)"; // the homepage's section, not /work
 export const HOME_RETURN_KEY = "zorx:home-return";
 
 function remember(offset: number | null) {

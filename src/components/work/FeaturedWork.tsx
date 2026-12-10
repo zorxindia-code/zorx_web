@@ -20,9 +20,20 @@ import "./FeaturedWork.css";
  *
  * Cards link to their project page when it is live in this build (`hrefs`,
  * worked out on the server — src/lib/work/projects.ts). Leaving through a card
- * records the scroll position, so coming back returns here.
+ * (or View all projects) records the scroll position, so coming back returns here.
+ *
+ * `index`: the same section as the /work page — an h1 heading, no button, the
+ * first row loaded at once; leaving it records nothing (the browser's own
+ * history restores /work).
  */
-export default function FeaturedWork({ hrefs }: { hrefs: Readonly<Record<string, string | null>> }) {
+export default function FeaturedWork({
+  hrefs,
+  index = false,
+}: {
+  hrefs: Readonly<Record<string, string | null>>;
+  index?: boolean;
+}) {
+  const Heading = index ? "h1" : "h2";
   const section = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -58,12 +69,12 @@ export default function FeaturedWork({ hrefs }: { hrefs: Readonly<Record<string,
   return (
     <section
       ref={section}
-      className={`zorx-work ${servicesFont.variable}`}
+      className={`zorx-work${index ? " zorx-work-index" : ""} ${servicesFont.variable}`}
       aria-labelledby="zorx-work-title"
     >
-      <h2 id="zorx-work-title" className="zorx-work-title" data-reveal="">
-        Featured Work
-      </h2>
+      <Heading id="zorx-work-title" className="zorx-work-title" data-reveal="">
+        {index ? "Selected Work" : "Featured Work"}
+      </Heading>
 
       <ul className="zorx-work-grid">
         {FEATURED_WORK.map((project, i) => (
@@ -73,14 +84,15 @@ export default function FeaturedWork({ hrefs }: { hrefs: Readonly<Record<string,
             data-reveal=""
             style={{ "--col": i % 2 } as CSSProperties}
           >
-            <ProjectCard project={project} href={hrefs[project.id] ?? null} />
+            <ProjectCard project={project} href={hrefs[project.id] ?? null} index={index} eager={index && i < 2} />
           </li>
         ))}
       </ul>
 
+      {!index && (
       <div className="zorx-work-more" data-reveal="">
         {ALL_PROJECTS_HREF ? (
-          <Link href={ALL_PROJECTS_HREF} className="zorx-cta zorx-cta-primary zorx-work-button">
+          <Link href={ALL_PROJECTS_HREF} className="zorx-cta zorx-cta-primary zorx-work-button" onClick={leaveHomeForProject}>
             View All Projects
           </Link>
         ) : (
@@ -90,11 +102,22 @@ export default function FeaturedWork({ hrefs }: { hrefs: Readonly<Record<string,
           </span>
         )}
       </div>
+      )}
     </section>
   );
 }
 
-function ProjectCard({ project, href }: { project: FeaturedProject; href: string | null }) {
+function ProjectCard({
+  project,
+  href,
+  index,
+  eager,
+}: {
+  project: FeaturedProject;
+  href: string | null;
+  index: boolean;
+  eager: boolean;
+}) {
   const body: ReactNode = (
     <>
       <div className="zorx-work-media">
@@ -105,7 +128,8 @@ function ProjectCard({ project, href }: { project: FeaturedProject; href: string
             width={project.image.width}
             height={project.image.height}
             sizes="(max-width: 640px) 92vw, 42vw"
-            loading="lazy"
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : undefined}
             className="zorx-work-image"
           />
         ) : (
@@ -139,7 +163,7 @@ function ProjectCard({ project, href }: { project: FeaturedProject; href: string
   );
 
   return href ? (
-    <Link href={href} prefetch className="zorx-work-card" data-link="" onClick={leaveHomeForProject}>
+    <Link href={href} prefetch className="zorx-work-card" data-link="" onClick={index ? undefined : leaveHomeForProject}>
       {body}
     </Link>
   ) : (

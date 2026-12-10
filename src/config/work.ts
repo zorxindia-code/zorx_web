@@ -279,8 +279,8 @@ export const RETIRED_WORK = [
   { id: "cravo", title: "Cravo - Resto Cafe", slug: "cravo-resto-cafe" },
 ] as const;
 
-/** "View all projects" destination — null until a projects page exists (shown, not linked). */
-export const ALL_PROJECTS_HREF: string | null = null;
+/** "View all projects" destination: the projects page (src/app/work/page.tsx). */
+export const ALL_PROJECTS_HREF: string | null = "/work";
 
 /** After the last project, "Next project" goes back to the first. */
 export const NEXT_PROJECT_WRAPS = true;

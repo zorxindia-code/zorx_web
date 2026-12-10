@@ -16,5 +16,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: absoluteUrl(projectPath(p))!,
     ...(p.updatedAt ? { lastModified: p.updatedAt } : {}),
   }));
-  return [{ url: home }, ...services, ...work];
+  return [{ url: home }, ...services, { url: absoluteUrl("/work")! }, ...work];
 }

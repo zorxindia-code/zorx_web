@@ -196,3 +196,21 @@
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------- /work page */
+/* The section under the project pages' header (which scrolls away here, never
+   fixed over the cards). The heading is the page's h1, same style. */
+.zorx-work-page .zorx-project-header {
+  position: absolute;
+}
+.zorx-work-index {
+  padding-top: calc(44 * var(--v) + max(8.5rem, calc(208 * var(--u))) * 0.42 + clamp(3.5rem, 7vw, 7.5rem));
+}
+@media (max-width: 1023px) {
+  .zorx-work-page .zorx-project-header {
+    position: relative;
+  }
+  .zorx-work-index {
+    padding-top: clamp(2.5rem, 8vw, 4rem);
+  }
+}

@@ -2,12 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { servicesFont } from "@/components/services/font";
-import { ASSETS } from "@/config/brand";
-import { CONTACT_HREF } from "@/config/contact";
 import { INDEXABLE } from "@/config/seo";
 import { nextProject, projectPath, type ProjectWithPage } from "@/lib/work/projects";
 import type { ProjectChapter, ProjectMedia } from "@/config/work";
-import { BackHomeLink } from "./BackHomeLink";
+import { Arrow, ProjectHeader } from "./ProjectHeader";
 import { ProjectStory } from "./ProjectStory";
 import { ProjectVideo } from "./ProjectVideo";
 import "./ProjectPage.css";
@@ -32,26 +30,11 @@ const DESCRIPTION_SLOT =
 const BLOCKS = ["8 / 5", "8 / 5"];
 const BLOCK_COLORS = ["rgb(232 245 255 / 0.1)", "rgb(232 245 255 / 0.06)"];
 
-function Arrow({ dir }: { dir: "left" | "right" | "out" }) {
-  if (dir === "out")
-    return (
-      <svg className="zorx-project-arrow-out" viewBox="0 0 12 12" aria-hidden="true">
-        <path d="M1.5 10.5 10.5 1.5M3.5 1.5h7v7" />
-      </svg>
-    );
-  return (
-    <svg className="zorx-project-arrow" viewBox="0 0 28 12" aria-hidden="true">
-      <path d={dir === "left" ? "M27 6H1M6.5 .5 1 6l5.5 5.5" : "M1 6h26M21.5 .5 27 6l-5.5 5.5"} />
-    </svg>
-  );
-}
-
 export default function ProjectPage({ project }: { project: ProjectWithPage }) {
   const { page } = project;
   const slots = !INDEXABLE && !project.published; // marked placeholders: never on the live site
   const display = page.displayTitle ?? project.title;
   const next = nextProject(project);
-  const external = !!CONTACT_HREF && /^https?:/.test(CONTACT_HREF);
   const blocks = slots && page.gallery.length === 0;
   const colors = page.placeholderColors?.length ? page.placeholderColors : BLOCK_COLORS;
   const groups = chapterGroups(page.gallery, page.chapters);
@@ -59,33 +42,7 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
 
   return (
     <div className={`zorx-project ${servicesFont.variable}`}>
-      <header className="zorx-project-header">
-        <BackHomeLink className="zorx-project-link zorx-project-back zorx-cta-host">
-          <Arrow dir="left" />
-          <span className="zorx-cta">Back to home</span>
-        </BackHomeLink>
-        <Link href="/" className="zorx-project-logo" aria-label="ZORX — home">
-          <Image
-            src={ASSETS.logoWhite}
-            alt="ZORX Interactive Agency"
-            width={1920}
-            height={800}
-            sizes="(max-width: 1023px) 150px, 13vw"
-            priority
-          />
-        </Link>
-        {CONTACT_HREF &&
-          (external ? (
-            <a href={CONTACT_HREF} target="_blank" rel="noopener noreferrer" className="zorx-project-link zorx-project-talk zorx-cta-host">
-              <span className="zorx-cta">Let&apos;s talk</span>
-              <span className="sr-only"> (opens WhatsApp in a new tab)</span>
-            </a>
-          ) : (
-            <Link href={CONTACT_HREF} className="zorx-project-link zorx-project-talk zorx-cta-host">
-              <span className="zorx-cta">Let&apos;s talk</span>
-            </Link>
-          ))}
-      </header>
+      <ProjectHeader />
 
       <main className="zorx-project-main">
         <article className="zorx-project-article" aria-labelledby="zorx-project-title">
