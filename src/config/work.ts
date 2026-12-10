@@ -32,6 +32,9 @@ export interface ProjectMedia {
   /** The story chapter this item belongs to (`ProjectPageContent.chapters` id).
    *  Consecutive items with the same chapter share one caption. */
   chapter?: string;
+  /** Image only: a second image shown beside this one in the same frame (two
+   *  equal columns) — one gallery item. Same aspect ratio as the first. */
+  beside?: { src: string; width: number; height: number; alt: string };
 }
 
 /**
@@ -114,15 +117,17 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
     title: "Yeet Resto Cafe",
     // Supplied mockups (2026-12-10), web copies of assets-src/mockups/YEET RESTO CAFE.
     image: { src: "/images/work/yeet-resto-cafe/01-logo.webp", width: 2000, height: 1250 },
-    logo: null,
+    // cut from 01-logo.webp (its red ground removed; the logo's own colours kept)
+    logo: { src: "/clients/yeet-resto-cafe.webp", width: 484, height: 240 },
     slug: "yeet-resto-cafe",
     published: true,
     page: {
       displayTitle: "YEET",
-      year: null,
-      services: [],
+      year: "2026",
+      // What the supplied mockups show ZORX made; confirm with the team.
+      services: ["Branding", "Website", "Packaging", "Stationery"],
       description: null,
-      website: null,
+      website: "https://yeetresto.com/",
       // Editorial captions for the supplied mockups (draft copy, 2026-12-10).
       chapters: [
         {
@@ -158,7 +163,14 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
           label: "Stationery",
           title: "Consistency in every detail.",
           description:
-            "A clean letterhead that carries the identity into everyday correspondence, framed by the same playful food icons.",
+            "A clean letterhead and red envelopes carry the identity into everyday correspondence, framed by the same playful food icons.",
+        },
+        {
+          id: "cups",
+          label: "Takeaway cups",
+          title: "Made to be carried.",
+          description:
+            "Clear drink cups printed in the brand's red: the YEET wordmark on one side, a round “100% fresh and made with pure love” badge on the other.",
         },
       ],
       gallery: [
@@ -168,6 +180,8 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       { type: "image", src: "/images/work/yeet-resto-cafe/04-takeaway-bag.webp", width: 1720, height: 2000, alt: "White Yeet Resto Cafe takeaway bag with the logo and food icons", chapter: "packaging" },
       { type: "image", src: "/images/work/yeet-resto-cafe/05-business-cards.webp", width: 2000, height: 1251, alt: "Yeet Resto Cafe business cards, front and back", chapter: "business-card" },
       { type: "image", src: "/images/work/yeet-resto-cafe/06-letterhead.webp", width: 1413, height: 2000, alt: "Yeet Resto Cafe letterhead beside a burger and fries", chapter: "stationery" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/07-envelopes.webp", width: 2000, height: 1251, alt: "Red and yellow Yeet Resto Cafe envelopes on a red grid", chapter: "stationery" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/08-juice-cups.webp", width: 2000, height: 1250, alt: "Two iced drinks in clear cups printed with the Yeet logo and a “made with pure love” badge", chapter: "cups" },
       ],
     },
   },
@@ -180,10 +194,11 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
     slug: "replica-gallery",
     published: true,
     page: {
-      year: null,
-      services: [],
+      year: "2026",
+      // What the supplied mockups show ZORX made; confirm with the team.
+      services: ["Branding", "Brand applications", "Stationery", "Social media"],
       description: null,
-      website: null,
+      website: "https://replicagallery.com/",
       // Editorial captions for the supplied mockups (draft copy, 2026-12-10).
       chapters: [
         {
@@ -195,10 +210,10 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
         },
         {
           id: "team",
-          label: "Uniforms",
-          title: "A brand the team wears.",
+          label: "Workwear",
+          title: "Brand uniforms & identity",
           description:
-            "Polos, aprons and caps put the symbol and wordmark where the work happens, giving the studio a uniform as considered as its pieces.",
+            "The symbol and wordmark, embroidered onto aprons, polos and caps — workwear that carries the identity onto the studio floor, as considered as the replicas themselves.",
         },
         {
           id: "tools",
@@ -225,8 +240,15 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       gallery: [
       { type: "image", src: "/images/work/replica-gallery/01-noodle-replica.webp", width: 2000, height: 1250, alt: "A food replica bowl of noodles being detailed with a fine brush, Replica Gallery wordmark", chapter: "craft" },
       { type: "image", src: "/images/work/replica-gallery/02-plate.webp", width: 2000, height: 1250, alt: "Plate of noodles held up to show the Replica Gallery mark on its base", chapter: "craft" },
-      { type: "image", src: "/images/work/replica-gallery/03-polo.webp", width: 1500, height: 2000, alt: "Red polo shirt with the Replica Gallery logo", chapter: "team" },
-      { type: "image", src: "/images/work/replica-gallery/04-apron.webp", width: 1500, height: 2000, alt: "Red apron with the Replica Gallery symbol on the pocket, holding brushes", chapter: "team" },
+      {
+        type: "image",
+        src: "/images/work/replica-gallery/04-apron.webp",
+        width: 1500,
+        height: 2000,
+        alt: "Red apron with the Replica Gallery symbol on the pocket, holding brushes",
+        chapter: "team",
+        beside: { src: "/images/work/replica-gallery/03-polo.webp", width: 1500, height: 2000, alt: "Red polo shirt with the Replica Gallery logo" },
+      },
       { type: "image", src: "/images/work/replica-gallery/06-caps.webp", width: 2000, height: 1250, alt: "Two Replica Gallery caps, red and cream", chapter: "team" },
       { type: "image", src: "/images/work/replica-gallery/05-toolbox.webp", width: 2000, height: 1250, alt: "Red Replica Gallery toolbox carried by hand", chapter: "tools" },
       { type: "image", src: "/images/work/replica-gallery/10-tweezers.webp", width: 1500, height: 2000, alt: "Steel tweezers engraved with the Replica Gallery symbol", chapter: "tools" },

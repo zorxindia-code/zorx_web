@@ -4,6 +4,7 @@ import "./globals.css";
 import { INDEXABLE, OPEN_GRAPH, SEO, SITE_ORIGIN } from "@/config/seo";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { BirdCursor } from "@/components/ui/BirdCursor";
+import { HOME_RETURN_SCRIPT } from "@/lib/work/navigation";
 
 /** Geometric sans closest to the official lockup's tagline lettering. */
 const tagline = Jost({
@@ -41,7 +42,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${tagline.variable} antialiased`}>
+    // suppressHydrationWarning: the inline script below may flag <html> first
+    <html lang="en" className={`${tagline.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: HOME_RETURN_SCRIPT }} />
+      </head>
       <body>
         <SmoothScrollProvider />
         {children}

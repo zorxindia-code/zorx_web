@@ -22,3 +22,8 @@ Original client mockups, unchanged (moved out of `public/MOCKUPS/`, 99 MB):
 WebP copies (2000 px long side, quality 82) from `public/images/work/{slug}/`,
 listed in `src/config/work.ts`. Not used: `replica brand mockup-02.png` (brushes —
 near-duplicate of the tweezers close-up).
+
+Added later: `YEET RESTO CAFE/yeet juice.jpg` and `YEET MOCUP-13.jpg` (supplied in
+`public/images/work/yeet-resto-cafe/`, moved here) → `08-juice-cups.webp`,
+`07-envelopes.webp`. `public/clients/yeet-resto-cafe.webp` is the logo cut from
+`01-logo.webp` (red ground made transparent, the logo's colours unchanged, 240 px high).

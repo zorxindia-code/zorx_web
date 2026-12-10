@@ -175,6 +175,19 @@
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
+/* client logo: under the year, its top level with the description / chapter */
+.zorx-project-logo-client {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  margin-top: calc(68 * var(--v));
+  width: auto;
+  height: auto;
+  max-width: min(calc(100% - 1.5rem), max(9rem, calc(200 * var(--u))));
+  max-height: max(4.5rem, calc(96 * var(--u)));
+  object-fit: contain;
+  object-position: left top;
+}
 .zorx-project-services {
   grid-column: 2;
   grid-row: 1;
@@ -223,6 +236,20 @@
   width: 100%;
   height: auto;
 }
+/* two images in one frame: equal columns, 8px apart, same height */
+.zorx-project-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.zorx-project-pair img {
+  object-fit: cover;
+}
+@media (max-width: 359px) {
+  .zorx-project-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .zorx-project-block {
   background: var(--block);
 }
@@ -270,16 +297,27 @@
   line-height: 1.55;
   color: rgb(232 245 255 / 0.78);
 }
-/* The panel: the flexible middle of the information column, between the
-   details and the bottom links — the chapter is centred in it. Every chapter is
-   stacked in one cell, each centred on its own, so the centre stays put whatever
-   the length; only the active one shows (ProjectStory). */
+/* The panel takes the description's place — under the services, in their
+   column. Every chapter is stacked in one cell (as tall as the longest), top
+   aligned, so a change never moves anything; only the active one shows
+   (ProjectStory). */
 .zorx-project-story {
-  flex: 1 1 auto;
+  grid-column: 2;
+  grid-row: 2;
   display: grid;
-  align-items: center;
-  margin-block: calc(48 * var(--v)) calc(32 * var(--v));
-  max-width: max(22rem, calc(500 * var(--u)));
+  align-items: start;
+  margin-top: calc(68 * var(--v));
+  max-width: max(18rem, calc(360 * var(--u)));
+}
+.zorx-project-story .zorx-project-story-label {
+  margin-bottom: 1em;
+}
+.zorx-project-story .zorx-project-story-title {
+  font-size: max(17px, calc(19 * var(--u)));
+  margin-bottom: 0.75em;
+}
+.zorx-project-story .zorx-project-story-text {
+  font-size: var(--t-body);
 }
 .zorx-project-story-layer {
   grid-area: 1 / 1;
@@ -381,6 +419,11 @@
     margin-top: 1.75rem !important;
     max-width: 36rem;
   }
+  .zorx-project-logo-client {
+    margin-top: 1.75rem;
+    max-width: min(calc(100% - 1rem), 10rem);
+    max-height: 4rem;
+  }
   .zorx-project-gallery {
     grid-column: 1;
     order: 2;
@@ -443,9 +486,13 @@
   }
   .zorx-project-year,
   .zorx-project-services,
-  .zorx-project-description {
+  .zorx-project-description,
+  .zorx-project-logo-client {
     grid-column: 1;
     grid-row: auto;
+  }
+  .zorx-project-logo-client {
+    margin-top: 0.25rem;
   }
   .zorx-project-nav {
     grid-template-columns: auto auto;
@@ -477,7 +524,8 @@
   animation: zorx-project-mask 0.75s var(--ease) 0.08s both;
 }
 .zorx-project-year,
-.zorx-project-services {
+.zorx-project-services,
+.zorx-project-logo-client {
   animation: zorx-project-rise 0.6s var(--ease) 0.22s both;
 }
 .zorx-project-services {

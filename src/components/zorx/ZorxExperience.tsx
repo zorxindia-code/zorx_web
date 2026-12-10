@@ -61,6 +61,7 @@ export default function ZorxExperience() {
       window.scrollTo(0, 0);
       const returnTo = takeHomeReturn();
       if (returnTo) html.dataset.zorxReturn = "";
+      else delete html.dataset.zorxReturn;
       html.classList.add("zorx-locked");
       ScrollTrigger.config({ ignoreMobileResize: true });
 
@@ -139,6 +140,7 @@ export default function ZorxExperience() {
       let scrollTl: gsap.core.Timeline | null = null;
       let disposeScroll: (() => void) | null = null;
       let arriveTimer = 0;
+      let restoreFrame = 0;
       const essentials = waitForEssentials(
         loaderEl,
         Array.from(stageEl.querySelectorAll<HTMLImageElement>(".zorx-art img, .zorx-square img")),
@@ -158,12 +160,19 @@ export default function ZorxExperience() {
             disposeScroll = built.dispose;
             stageEl.dataset.ready = ""; // fades the scroll indicator in (CSS)
             if (returnTo) {
-              ScrollTrigger.refresh(); // pin spacing in place: section positions are final
-              window.scrollTo({ top: returnTo(), behavior: "instant" });
-              ScrollTrigger.update();
-              delete html.dataset.zorxReturn;
-              html.dataset.zorxArrive = ""; // short fade in (CSS)
-              arriveTimer = window.setTimeout(() => delete html.dataset.zorxArrive, 600);
+              // data-ready (above) lets the sections below build their own
+              // triggers — Vision pins ~1 screen — in observers that run after
+              // this task. Restore on the next frame, once every pin spacer
+              // exists, so Featured Work's position is final (page still hidden).
+              restoreFrame = requestAnimationFrame(() => {
+                if (!alive) return;
+                ScrollTrigger.refresh();
+                window.scrollTo({ top: returnTo(), behavior: "instant" });
+                ScrollTrigger.update();
+                delete html.dataset.zorxReturn;
+                html.dataset.zorxArrive = ""; // short fade in (CSS)
+                arriveTimer = window.setTimeout(() => delete html.dataset.zorxArrive, 600);
+              });
             }
           }),
         )
@@ -205,6 +214,7 @@ export default function ZorxExperience() {
         rig.bird.dispose();
         html.classList.remove("zorx-locked");
         window.clearTimeout(arriveTimer);
+        cancelAnimationFrame(restoreFrame);
         delete html.dataset.zorxReturn;
         delete html.dataset.zorxArrive;
       };

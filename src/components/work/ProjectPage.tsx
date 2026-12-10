@@ -105,13 +105,24 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
 
             <div className="zorx-project-facts">
               {page.year ? (
-                <p className="zorx-project-year">[{page.year}]</p>
+                <p className="zorx-project-year">{page.year}</p>
               ) : (
                 slots && (
                   <p className="zorx-project-year" data-slot="">
-                    [Year]
+                    Year
                   </p>
                 )
+              )}
+              {project.logo && (
+                // the client's own logo (light version, as on the homepage)
+                <Image
+                  className="zorx-project-logo-client"
+                  src={project.logo.src}
+                  alt={`${project.title} logo`}
+                  width={project.logo.width}
+                  height={project.logo.height}
+                  sizes="220px"
+                />
               )}
               {page.services.length > 0 ? (
                 <ul className="zorx-project-services" aria-label="Services">
@@ -126,7 +137,9 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
                   </p>
                 )
               )}
-              {page.description ? (
+              {told && page.chapters ? (
+                <ProjectStory chapters={page.chapters} />
+              ) : page.description ? (
                 <p className="zorx-project-description">{page.description}</p>
               ) : (
                 slots && (
@@ -136,8 +149,6 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
                 )
               )}
             </div>
-
-            {told && page.chapters && <ProjectStory chapters={page.chapters} />}
 
             <nav className="zorx-project-nav" aria-label="Project navigation">
               {next ? (
@@ -176,11 +187,23 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
                 {items.map((m) => (
                   <figure
                     key={m.src}
-                    className="zorx-project-media"
-                    style={{ aspectRatio: `${m.width} / ${m.height}` }}
+                    className={m.beside ? "zorx-project-media zorx-project-pair" : "zorx-project-media"}
+                    style={m.beside ? undefined : { aspectRatio: `${m.width} / ${m.height}` }}
                     data-chapter-media={chapter?.id}
                   >
-                    {m.type === "video" ? (
+                    {m.type === "image" && m.beside ? (
+                      [m, m.beside].map((p) => (
+                        <Image
+                          key={p.src}
+                          src={p.src}
+                          alt={p.alt}
+                          width={p.width}
+                          height={p.height}
+                          style={{ aspectRatio: `${m.width} / ${m.height}` }}
+                          sizes="(max-width: 359px) calc(100vw - 2.5rem), (max-width: 1023px) calc(50vw - 1.5rem), min(21vw, 405px)"
+                        />
+                      ))
+                    ) : m.type === "video" ? (
                       <ProjectVideo media={m} />
                     ) : (
                       <Image
