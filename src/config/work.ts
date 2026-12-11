@@ -252,7 +252,7 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
         beside: { src: "/images/work/yeet-resto-cafe/03-website-phone.webp", width: 1080, height: 1440, alt: "Yeet Resto Cafe website home page on a phone, against a red grid" },
       },
       { type: "image", src: "/images/work/yeet-resto-cafe/04-takeaway-bag.webp", width: 1585, height: 992, alt: "Yellow Yeet Resto Cafe takeaway bag with the logo and food icons, on a red grid", chapter: "packaging" },
-      { type: "image", src: "/images/work/yeet-resto-cafe/05-business-cards.webp", width: 2000, height: 1251, alt: "Yeet Resto Cafe business cards, front and back", chapter: "stationery" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/05-business-cards.webp", width: 1600, height: 1000, alt: "Front and back of red die-cut Yeet Resto Cafe business cards on a yellow grid fabric", chapter: "stationery" },
       { type: "image", src: "/images/work/yeet-resto-cafe/06-letterhead.webp", width: 1600, height: 1000, alt: "Yeet Resto Cafe letterhead beside a burger and fries", chapter: "stationery" },
       { type: "image", src: "/images/work/yeet-resto-cafe/07-envelopes.webp", width: 1586, height: 992, alt: "Front and back of red grid-patterned Yeet Resto Cafe envelopes, on yellow", chapter: "stationery" },
       { type: "image", src: "/images/work/yeet-resto-cafe/08-juice-cups.webp", width: 2000, height: 1250, alt: "Two iced drinks in clear cups printed with the Yeet logo and a “made with pure love” badge", chapter: "cups" },
