@@ -1,6 +1,6 @@
 import type MatterNS from "matter-js";
 import { GRAVITY_TUNING as T } from "@/config/socials";
-import { LETTERS, SCENE_W, START, TARGET, VIEW_H } from "@/lib/footer/thanksScene";
+import { LETTERS, SCENE_W, START, START_CARD_BOTTOM, TARGET, VIEW_H } from "@/lib/footer/thanksScene";
 import { SUPPORTS } from "@/lib/footer/thanksSupports";
 
 type Matter = typeof MatterNS;
@@ -143,11 +143,18 @@ export function createGravityWorld(M: Matter, objects: GravityObject[], onFrame?
   });
   const overlapsLetters = (b: Body) => M.Query.collides(b, letterParts).length > 0;
 
+  /** Where an object starts: START, with a card lifted so its bottom stays at or above
+   *  START_CARD_BOTTOM at its current size (the CSS placement does the same). */
+  const startOf = (it: { id: string; kind: string; h?: number }) => {
+    const s = START[it.id];
+    return it.kind === "disc" ? s : { x: s.x, y: Math.min(s.y, START_CARD_BOTTOM - it.h! / 2) };
+  };
+
   function release() {
     if (released) return;
     released = true;
     for (const it of items) {
-      const s = START[it.id];
+      const s = startOf(it);
       const probe =
         it.kind === "disc"
           ? M.Bodies.circle(s.x, s.y, it.r!, material(false))
@@ -196,7 +203,8 @@ export function createGravityWorld(M: Matter, objects: GravityObject[], onFrame?
   function render(force = false) {
     for (const it of items) {
       const b = it.body;
-      let x = b ? b.position.x : START[it.id].x, y = b ? b.position.y : START[it.id].y;
+      const s0 = startOf(it);
+      let x = b ? b.position.x : s0.x, y = b ? b.position.y : s0.y;
       const a = b ? b.angle : 0;
       if (b) {
         // drawn inside the walls and under the ceiling: a hard impact can sink a

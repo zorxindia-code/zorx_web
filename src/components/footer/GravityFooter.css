@@ -22,7 +22,9 @@
 }
 .zorx-gravity-stage {
   --icon: max(34px, calc(98 / 1252 * 100cqw)); /* = GRAVITY_TUNING.minIconPx / ICON_R × 2 */
-  --label-h: max(28px, calc(41.8 / 1252 * 100cqw)); /* = minLabelPx / LABEL_SIZE.h (≥ 12 px text) */
+  /* = minLabelPx / LABEL_SIZE.h (≥ 12 px text), capped below ~380 px so the four cards
+     still fit their starting row 8 px apart (row step 300 scene units; = GravityFooter sizes()) */
+  --label-h: max(min(28px, calc((300 / 1252 * 100cqw - 8px) * 41.8 / 123.5)), calc(41.8 / 1252 * 100cqw));
   position: relative;
   width: 100%;
   aspect-ratio: var(--scene-w) / var(--scene-h);

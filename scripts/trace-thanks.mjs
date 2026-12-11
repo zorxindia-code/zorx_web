@@ -26,6 +26,7 @@
  * Replace the reference with the original SVG export when it exists — the
  * component only needs the same outline paths and convex parts.
  */
+
 import { writeFileSync } from "node:fs";
 import sharp from "sharp";
 
@@ -34,6 +35,13 @@ const load = async (p) => {
   return { data, W: info.width, H: info.height, at: (x, y) => [data[(y * info.width + x) * 3], data[(y * info.width + x) * 3 + 1], data[(y * info.width + x) * 3 + 2]] };
 };
 
+// The approved starting positions (2026-12-11), in scene units; they replace the
+// traced ones in START. Icons: one row above the stage (y < 0 is the black space
+// over the footer, kept below the ceiling at every width). Cards: one row above the letters.
+const START_LAYOUT = {
+  whatsapp: { x: 154.3, y: -30 }, linkedin: { x: 391, y: -30 }, instagram: { x: 627.8, y: -30 }, x: { x: 864.2, y: -30 }, facebook: { x: 1100.1, y: -30 },
+  gracias: { x: 159, y: 192 }, nanni: { x: 460, y: 192 }, shukran: { x: 761, y: 192 }, xiexie: { x: 1061, y: 192 },
+};
 const PALETTE = { green: [50, 234, 112], ice: [233, 246, 255], red: [243, 56, 55], blue: [71, 129, 255] };
 const paletteOf = ([r, g, b]) => {
   if (Math.max(r, g, b) - Math.min(r, g, b) <= 8) return null; // white / grey / black
@@ -561,7 +569,15 @@ export const LETTERS: readonly { id: string; d: string; parts: readonly (readonl
 /** Designed (initial) composition. */
 export const ICON_R = ${r1(iconR)};
 export const LABEL_SIZE = { w: ${r1(labelW)}, h: ${r1(labelH)} } as const;
-export const START: Record<string, { x: number; y: number }> = ${JSON.stringify(Object.fromEntries(items.map((o) => [o.id, { x: r1(o.cx), y: r1(o.cy) }])))};
+/** Starting layout (approved 2026-12-11, replacing the traced one): the icons in a row
+ *  above the stage (negative y = the black space over the footer), the cards in a row
+ *  just above the letters. */
+export const START: Record<string, { x: number; y: number }> = ${JSON.stringify({ ...Object.fromEntries(items.map((o) => [o.id, { x: r1(o.cx), y: r1(o.cy) }])), ...START_LAYOUT })};
+
+/** The cards' starting row never reaches lower than this (their bottom edge, 33 above
+ *  the letters' top at 246): where cards are drawn larger than the design (small
+ *  screens), the row moves up by the difference. */
+export const START_CARD_BOTTOM = 213;
 
 /** Intended landed composition (the second reference), in the same units. */
 export const TARGET: Record<string, { x: number; y: number; angle: number }> = ${JSON.stringify(targets)};

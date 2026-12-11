@@ -21,7 +21,15 @@ export const LETTERS: readonly { id: string; d: string; parts: readonly (readonl
 /** Designed (initial) composition. */
 export const ICON_R = 49;
 export const LABEL_SIZE = { w: 123.5, h: 41.8 } as const;
-export const START: Record<string, { x: number; y: number }> = {"gracias":{"x":153.9,"y":377.6},"whatsapp":{"x":154.3,"y":89.2},"linkedin":{"x":391,"y":88},"nanni":{"x":496.6,"y":309.9},"instagram":{"x":627.8,"y":88.8},"shukran":{"x":843.2,"y":394.5},"x":{"x":864.2,"y":88.4},"xiexie":{"x":1059,"y":247.5},"facebook":{"x":1100.1,"y":89.1}};
+/** Starting layout (approved 2026-12-11, replacing the traced one): the icons in a row
+ *  above the stage (negative y = the black space over the footer), the cards in a row
+ *  just above the letters. */
+export const START: Record<string, { x: number; y: number }> = {"gracias":{"x":159,"y":192},"whatsapp":{"x":154.3,"y":-30},"linkedin":{"x":391,"y":-30},"nanni":{"x":460,"y":192},"instagram":{"x":627.8,"y":-30},"shukran":{"x":761,"y":192},"x":{"x":864.2,"y":-30},"xiexie":{"x":1061,"y":192},"facebook":{"x":1100.1,"y":-30}};
+
+/** The cards' starting row never reaches lower than this (their bottom edge, 33 above
+ *  the letters' top at 246): where cards are drawn larger than the design (small
+ *  screens), the row moves up by the difference. */
+export const START_CARD_BOTTOM = 213;
 
 /** Intended landed composition (the second reference), in the same units. */
 export const TARGET: Record<string, { x: number; y: number; angle: number }> = {"gracias":{"x":200,"y":225.9,"angle":0},"whatsapp":{"x":93.7,"y":195.6,"angle":0},"linkedin":{"x":313.2,"y":286.1,"angle":0},"nanni":{"x":478.7,"y":255.6,"angle":3.2},"instagram":{"x":575.4,"y":212.2,"angle":3.2},"shukran":{"x":759.7,"y":265.5,"angle":30.6},"x":{"x":877.2,"y":202.4,"angle":0},"xiexie":{"x":993.2,"y":249.7,"angle":-34.2},"facebook":{"x":1112.8,"y":202.7,"angle":0}};

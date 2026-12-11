@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { servicesFont } from "@/components/services/font";
 import { GREETINGS, GRAVITY_TUNING as T, SOCIALS, type SocialId } from "@/config/socials";
 import { createGravityWorld, type GravityObject, type GravityWorld } from "@/lib/footer/gravityWorld";
-import { ICON_R, LABEL_SIZE, LETTERS, SCENE_W, START, TARGET, VIEW_H } from "@/lib/footer/thanksScene";
+import { ICON_R, LABEL_SIZE, LETTERS, SCENE_W, START, START_CARD_BOTTOM, TARGET, VIEW_H } from "@/lib/footer/thanksScene";
 import "./GravityFooter.css";
 
 /** Social glyphs (standard marks), drawn in a 24 × 24 box in the icon's `fg` colour. */
@@ -32,11 +32,14 @@ const GLYPHS: Record<SocialId, ReactNode> = {
 };
 
 /** Scene → CSS: the designed spot of an object, as % of the stage. */
-const at = (id: string): CSSProperties => ({ left: `${(START[id].x / SCENE_W) * 100}%`, top: `${(START[id].y / VIEW_H) * 100}%` });
+const pct = (y: number) => `${(y / VIEW_H) * 100}%`;
+const at = (id: string): CSSProperties => ({ left: `${(START[id].x / SCENE_W) * 100}%`, top: pct(START[id].y) });
+/** A card's start: as at(), lifted where the card is drawn larger than the design (gravityWorld startOf). */
+const atCard = (id: string): CSSProperties => ({ ...at(id), top: `min(${pct(START[id].y)}, calc(${pct(START_CARD_BOTTOM)} - var(--label-h) / 2))` });
 
 /**
  * The THANKS footer: five social icons above the outlined THANKS, with four
- * "thank you" greetings. When the bottom of the screen reaches the icon row,
+ * "thank you" greetings. Once the stage has been in view for a second,
  * gravity takes over (Matter.js — lib/footer/gravityWorld.ts): everything falls
  * onto the letters, which are solid (traced to their exact shapes, the custom A
  * included), and settles near the designed landing; then it is all physical —
@@ -71,7 +74,6 @@ export default function GravityFooter() {
     const play = stage.querySelector<HTMLElement>(".zorx-gravity-play")!;
     const section = stage.closest<HTMLElement>(".zorx-gravity")!;
     const debugSvg = stage.querySelector<SVGSVGElement>(".zorx-gravity-debug-live");
-    const row = stage.querySelector<HTMLElement>(".zorx-gravity-row")!;
     const els = Array.from(stage.querySelectorAll<HTMLElement>("[data-body]"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (new URLSearchParams(window.location.search).has("gravity-debug")) stage.dataset.debug = "";
@@ -79,7 +81,10 @@ export default function GravityFooter() {
     // Scene-unit sizes for the current width (objects keep a legible minimum on phones).
     const sizes = (s: number) => {
       const r = Math.max(ICON_R, T.minIconPx / 2 / s);
-      const h = Math.max(LABEL_SIZE.h, T.minLabelPx / s);
+      // the phone minimum, capped on the narrowest screens so the starting row of
+      // cards (300 scene units apart) keeps 8 px between them (= --label-h in the CSS)
+      const minLabel = Math.min(T.minLabelPx, ((300 * s - 8) * LABEL_SIZE.h) / LABEL_SIZE.w);
+      const h = Math.max(LABEL_SIZE.h, minLabel / s);
       const w = (h * LABEL_SIZE.w) / LABEL_SIZE.h;
       return Object.fromEntries(els.map((el) => [el.dataset.body!, el.dataset.kind === "disc" ? { r } : { w, h }]));
     };
@@ -171,17 +176,31 @@ export default function GravityFooter() {
     );
     near.observe(stage);
 
-    // Release: once, when the bottom of the viewport reaches the icon row.
-    const trigger = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      trigger.disconnect();
-      triggered = true;
-      if (world) {
-        world.release();
-        run();
-      }
-    });
-    trigger.observe(row);
+    // Release: once, after the THANKS stage (icons, cards and letters) has stayed
+    // at least 85% on screen for 1s, so the fall is seen rather than missed on
+    // the way down. Scrolling it out of view before then cancels the release.
+    let releaseTimer = 0;
+    const trigger = new IntersectionObserver(
+      (es) => {
+        const inView = es[es.length - 1].intersectionRatio >= 0.85;
+        if (!inView) {
+          window.clearTimeout(releaseTimer);
+          releaseTimer = 0;
+          return;
+        }
+        if (releaseTimer) return;
+        releaseTimer = window.setTimeout(() => {
+          trigger.disconnect();
+          triggered = true;
+          if (world) {
+            world.release();
+            run();
+          }
+        }, 1000);
+      },
+      { threshold: [0, 0.85] },
+    );
+    trigger.observe(stage);
 
     const visible = new IntersectionObserver((es) => {
       onScreen = es[es.length - 1].isIntersecting;
@@ -271,6 +290,7 @@ export default function GravityFooter() {
       alive = false;
       near.disconnect();
       trigger.disconnect();
+      window.clearTimeout(releaseTimer);
       visible.disconnect();
       ro.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
@@ -388,7 +408,7 @@ export default function GravityFooter() {
             data-body={g.id}
             data-kind="capsule"
             aria-pressed="false"
-            style={{ ...at(g.id), "--bg": g.bg } as CSSProperties}
+            style={{ ...atCard(g.id), "--bg": g.bg } as CSSProperties}
           >
             {/* the accessible name starts with the visible face; the hidden face is aria-hidden */}
             <span className="zorx-gravity-card">
