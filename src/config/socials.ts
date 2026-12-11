@@ -3,7 +3,7 @@
  * the THANKS letters (src/components/footer/GravityFooter.tsx).
  *
  * `href` is the account URL, as supplied by ZORX (Instagram and Facebook,
- * 2026-11-18). An icon with a URL is a link (opens in a new tab, reachable by
+ * 2026-11-18; WhatsApp click-to-chat, 2026-12-11). An icon with a URL is a link (opens in a new tab, reachable by
  * keyboard; a drag never opens it); one without (null) is shown — and is still
  * a physical object — but is not a link. Never invent a URL. The URLs also feed
  * the Organization's `sameAs` (src/config/seo.ts).
@@ -45,9 +45,9 @@ const RED = "#f33837";
 const BLUE = "#4781ff";
 
 export const SOCIALS: readonly Social[] = [
-  { id: "whatsapp", label: "WhatsApp", href: null, bg: GREEN, fg: "#ffffff" },
+  { id: "whatsapp", label: "WhatsApp", href: "https://api.whatsapp.com/send/?phone=919778175804&text&type=phone_number&app_absent=0", bg: GREEN, fg: "#ffffff" },
   { id: "linkedin", label: "LinkedIn", href: null, bg: ICE, fg: BLUE },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/zorx_intreactive_ageny/", bg: RED, fg: "#ffffff" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/zorx_interactive__agency/", bg: RED, fg: "#ffffff" },
   { id: "x", label: "X", href: null, bg: ICE, fg: "#000000" },
   { id: "facebook", label: "Facebook", href: "https://www.facebook.com/profile.php?id=61594189226842", bg: BLUE, fg: "#ffffff" },
 ];

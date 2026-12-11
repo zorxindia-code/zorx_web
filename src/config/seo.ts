@@ -75,7 +75,8 @@ export const SERVICE_PAGES = [
 ] as const;
 
 /** Verified social profiles only (null URLs are left out). */
-export const SAME_AS = SOCIALS.flatMap((s) => (s.href ? [s.href] : []));
+// Profiles only: the WhatsApp link opens a chat, not a profile page.
+export const SAME_AS = SOCIALS.flatMap((s) => (s.href && s.id !== "whatsapp" ? [s.href] : []));
 
 /** Office facts for structured data — only what config actually holds. */
 export const OFFICE_FACTS = OFFICES;

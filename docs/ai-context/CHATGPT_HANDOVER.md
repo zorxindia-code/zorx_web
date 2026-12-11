@@ -286,7 +286,7 @@ Halima Trading LLC and Stepvision International Trading LLC (14 logos now). Supp
 
 - `src/config/contact.ts`: UAE — Office No 147, Emarat Atrium, Sheikh Zayed Road - E11 - Dubai, +971 54 396 2660; India — KFC Building 1st Floor, Kunthipuzha, Mannarkkad, Palakkad - 678582, +91 97781 75804 (phones shown grouped, dialled from the digits). No email yet; LET'S TALK opens WhatsApp (below). Non-breaking spaces in an address line mark a run that never wraps (`keepTogether` in OfficesSection renders it nowrap — Safari breaks after a hyphen otherwise).
 - Office text ×1.25 (`.zorx-office` clamp(1.025rem, 1.275vw, 1.25rem); heading likewise).
-- `src/config/socials.ts`: Instagram `https://www.instagram.com/zorx_intreactive_ageny/`, Facebook `https://www.facebook.com/profile.php?id=61594189226842` → links in the THANKS footer and the Organization `sameAs`.
+- `src/config/socials.ts`: Instagram `https://www.instagram.com/zorx_interactive__agency/`, Facebook `https://www.facebook.com/profile.php?id=61594189226842` → links in the THANKS footer and the Organization `sameAs`.
 - Fix: GravityFooter captured the pointer on the icon's `<li>`, so the click after a press was aimed at the `<li>` and a link never opened; it now captures on the `<a>` (a drag's click is still cancelled). Verified Chrome + WebKit: click and Enter open the URL in a new tab, a drag does not.
 
 ## Primary CTAs — larger, one shared style (2026-11-18)
