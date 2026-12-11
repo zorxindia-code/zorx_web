@@ -1,0 +1,149 @@
+/* Fullscreen gallery image viewer (see ImageViewer.tsx). Loaded with the viewer. */
+.zorx-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: var(--zorx-ice, #e8f5ff);
+  touch-action: none; /* pinch, pan and swipe are the viewer's, never the page's */
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.zorx-viewer::backdrop {
+  background: transparent;
+}
+.zorx-viewer:focus {
+  outline: none;
+}
+/* Lenis is paused while the viewer is open; keep the page's scrollbar (and so
+   its layout) exactly as it was instead of Lenis's overflow: clip. */
+html.lenis.lenis-stopped.zorx-viewer-open {
+  overflow: visible;
+}
+
+.zorx-viewer-bg {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  animation: zorx-viewer-in 0.36s ease-out both;
+}
+.zorx-viewer-frame {
+  position: absolute;
+  transform-origin: 50% 50%;
+}
+.zorx-viewer-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+/* ------------------------------------------------------------------ controls */
+.zorx-viewer-chrome {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: zorx-viewer-in 0.4s 0.12s ease-out both;
+}
+.zorx-viewer-tools,
+.zorx-viewer-nav {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: auto;
+}
+.zorx-viewer-tools {
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+}
+.zorx-viewer-nav {
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+}
+.zorx-viewer-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.35);
+  color: inherit;
+  opacity: 0.8;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+.zorx-viewer-btn:hover {
+  opacity: 1;
+  background: rgb(232 245 255 / 0.1);
+}
+.zorx-viewer-btn:focus-visible {
+  opacity: 1;
+  outline: 1.5px solid currentColor;
+  outline-offset: -3px;
+}
+.zorx-viewer-btn[aria-disabled="true"] {
+  opacity: 0.3;
+}
+.zorx-viewer-count {
+  min-width: 5.5em;
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------- cursors */
+/* Native cursors in the viewer, above the bird cursor's `cursor: none` rule. */
+html:root .zorx-viewer,
+html:root .zorx-viewer * {
+  cursor: default !important;
+}
+html:root .zorx-viewer .zorx-viewer-frame {
+  cursor: zoom-in !important;
+}
+html:root .zorx-viewer[data-zoomed],
+html:root .zorx-viewer[data-zoomed] .zorx-viewer-frame {
+  cursor: grab !important;
+}
+html:root .zorx-viewer[data-dragging],
+html:root .zorx-viewer[data-dragging] .zorx-viewer-frame {
+  cursor: grabbing !important;
+}
+html:root .zorx-viewer .zorx-viewer-btn {
+  cursor: pointer !important;
+}
+
+@keyframes zorx-viewer-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zorx-viewer-bg,
+  .zorx-viewer-chrome {
+    animation-duration: 0.15s;
+    animation-delay: 0s;
+  }
+  .zorx-viewer-btn {
+    transition: none;
+  }
+}

@@ -223,6 +223,23 @@
   width: 100%;
   height: auto;
 }
+/* each image opens the fullscreen viewer (ProjectGalleryZoom): a plain button */
+.zorx-project-zoom {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+}
+.zorx-project-zoom:focus-visible {
+  outline: 2px solid var(--zorx-ice);
+  outline-offset: -2px;
+}
 /* two images in one frame: equal columns, 8px apart, same height */
 .zorx-project-pair {
   display: grid;

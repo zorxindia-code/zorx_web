@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { servicesFont } from "@/components/services/font";
 import { INDEXABLE } from "@/config/seo";
 import { nextProject, projectPath, type ProjectWithPage } from "@/lib/work/projects";
 import type { ProjectChapter, ProjectMedia } from "@/config/work";
 import { Arrow, ProjectHeader } from "./ProjectHeader";
+import { ProjectGalleryZoom } from "./ProjectGalleryZoom";
 import { ProjectStory } from "./ProjectStory";
 import { ProjectVideo } from "./ProjectVideo";
 import "./ProjectPage.css";
@@ -39,6 +40,11 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
   const colors = page.placeholderColors?.length ? page.placeholderColors : BLOCK_COLORS;
   const groups = chapterGroups(page.gallery, page.chapters);
   const told = groups.some((g) => g.chapter);
+  // every gallery image, a pair's two separately, in gallery order: the viewer's sequence
+  const zoomable = page.gallery.flatMap((m) =>
+    m.type !== "image" ? [] : [m, ...(m.beside ? [m.beside] : [])].map(({ src, width, height, alt }) => ({ src, width, height, alt })),
+  );
+  const zoomIndex = new Map(zoomable.map((z, i) => [z.src, i]));
 
   return (
     <div className={`zorx-project ${servicesFont.variable}`}>
@@ -139,27 +145,30 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
                   >
                     {m.type === "image" && m.beside ? (
                       [m, m.beside].map((p) => (
-                        <Image
-                          key={p.src}
-                          src={p.src}
-                          alt={p.alt}
-                          width={p.width}
-                          height={p.height}
-                          style={{ aspectRatio: `${m.width} / ${m.height}` }}
-                          sizes="(max-width: 359px) calc(100vw - 2.5rem), (max-width: 1023px) calc(50vw - 1.5rem), min(21vw, 405px)"
-                        />
+                        <ZoomButton key={p.src} index={zoomIndex.get(p.src)!} alt={p.alt}>
+                          <Image
+                            src={p.src}
+                            alt={p.alt}
+                            width={p.width}
+                            height={p.height}
+                            style={{ aspectRatio: `${m.width} / ${m.height}` }}
+                            sizes="(max-width: 359px) calc(100vw - 2.5rem), (max-width: 1023px) calc(50vw - 1.5rem), min(21vw, 405px)"
+                          />
+                        </ZoomButton>
                       ))
                     ) : m.type === "video" ? (
                       <ProjectVideo media={m} />
                     ) : (
-                      <Image
-                        src={m.src}
-                        alt={m.alt}
-                        width={m.width}
-                        height={m.height}
-                        sizes="(max-width: 1023px) calc(100vw - 2.5rem), min(42vw, 810px)"
-                        priority={m === page.gallery[0]}
-                      />
+                      <ZoomButton index={zoomIndex.get(m.src)!} alt={m.alt}>
+                        <Image
+                          src={m.src}
+                          alt={m.alt}
+                          width={m.width}
+                          height={m.height}
+                          sizes="(max-width: 1023px) calc(100vw - 2.5rem), min(42vw, 810px)"
+                          priority={m === page.gallery[0]}
+                        />
+                      </ZoomButton>
                     )}
                   </figure>
                 ))}
@@ -173,6 +182,7 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
               </div>
             ))}
             {told && <span className="zorx-project-story-end" data-story-end="" aria-hidden="true" />}
+            {zoomable.length > 0 && <ProjectGalleryZoom items={zoomable} />}
             {blocks &&
               BLOCKS.map((ratio, i) => (
                 <div
@@ -187,6 +197,15 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
         </article>
       </main>
     </div>
+  );
+}
+
+/** A gallery image as the button that opens it in the fullscreen viewer (ProjectGalleryZoom). */
+function ZoomButton({ index, alt, children }: { index: number; alt: string; children: ReactNode }) {
+  return (
+    <button type="button" className="zorx-project-zoom" data-zoom={index} aria-haspopup="dialog" aria-label={`${alt} — view full screen`}>
+      {children}
+    </button>
   );
 }
 

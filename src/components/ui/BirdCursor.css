@@ -106,6 +106,17 @@ html.zorx-cursor-on,
 html.zorx-cursor-on * {
   cursor: none !important;
 }
+/* Zoomable project images: the native zoom-in cursor in place of the bird; the
+   fullscreen viewer (ImageViewer.css) sets its own cursors and hides the bird. */
+html.zorx-cursor-on [data-zoom],
+html.zorx-cursor-on [data-zoom] * {
+  cursor: zoom-in !important;
+}
+html:has([data-zoom]:hover) .zorx-cursor,
+html.zorx-viewer-open .zorx-cursor,
+html.zorx-viewer-open .zorx-cursor-map {
+  opacity: 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .zorx-cursor,

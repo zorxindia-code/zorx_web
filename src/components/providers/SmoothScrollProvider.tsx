@@ -64,10 +64,11 @@ export function SmoothScrollProvider() {
     wake();
     gsap.ticker.lagSmoothing(0); // the scroll must never skip ahead after a slow frame
 
-    // Follow the intro's scroll lock (ZorxExperience adds / removes html.zorx-locked).
+    // Follow the intro's scroll lock (ZorxExperience adds / removes html.zorx-locked)
+    // and the project image viewer (ImageViewer: html.zorx-viewer-open).
     const html = document.documentElement;
     const syncLock = () => {
-      const locked = html.classList.contains("zorx-locked");
+      const locked = html.classList.contains("zorx-locked") || html.classList.contains("zorx-viewer-open");
       if (locked && !lenis.isStopped) lenis.stop();
       else if (!locked && lenis.isStopped) {
         lenis.start(); // resets to the current position: nothing queued, no jump
