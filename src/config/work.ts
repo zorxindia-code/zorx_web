@@ -242,8 +242,8 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       ],
       gallery: [
       { type: "image", src: "/images/work/yeet-resto-cafe/01-logo.webp", width: 2000, height: 1250, alt: "Yeet Resto Cafe logo in raised red and white lettering on red", chapter: "identity" },
-      { type: "image", src: "/images/work/yeet-resto-cafe/02-website-laptop.webp", width: 2000, height: 1250, alt: "Yeet Resto Cafe website home page on a laptop", chapter: "website" },
-      { type: "image", src: "/images/work/yeet-resto-cafe/03-website-phone.webp", width: 2000, height: 1250, alt: "Yeet Resto Cafe website on a phone held in hand", chapter: "website" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/02-website-laptop.webp", width: 1080, height: 1440, alt: "Yeet Resto Cafe website home page on a laptop resting on a red velvet chair", chapter: "website" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/03-website-phone.webp", width: 1080, height: 1440, alt: "Yeet Resto Cafe website home page on a phone, against a red grid", chapter: "website" },
       { type: "image", src: "/images/work/yeet-resto-cafe/04-takeaway-bag.webp", width: 1585, height: 992, alt: "Yellow Yeet Resto Cafe takeaway bag with the logo and food icons, on a red grid", chapter: "packaging" },
       { type: "image", src: "/images/work/yeet-resto-cafe/05-business-cards.webp", width: 2000, height: 1251, alt: "Yeet Resto Cafe business cards, front and back", chapter: "stationery" },
       { type: "image", src: "/images/work/yeet-resto-cafe/06-letterhead.webp", width: 1600, height: 1000, alt: "Yeet Resto Cafe letterhead beside a burger and fries", chapter: "stationery" },
@@ -269,6 +269,13 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       website: "https://replicagallery.com/",
       // Editorial captions for the supplied mockups (draft copy, 2026-12-10).
       chapters: [
+        {
+          id: "identity",
+          label: "Brand Identity",
+          title: "The Craft, Made Visible.",
+          description:
+            "A distinctive visual identity for Replica Gallery, combining a confident wordmark, a plate-inspired symbol and a rich red palette that reflects the artistry of food replication.",
+        },
         {
           id: "craft",
           label: "Brand identity",
@@ -306,6 +313,7 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
         },
       ],
       gallery: [
+      { type: "image", src: "/images/work/replica-gallery/replica-thumbnail.webp", width: 1600, height: 1000, alt: "Replica Gallery logo in white on a deep red background", chapter: "identity" },
       { type: "image", src: "/images/work/replica-gallery/01-noodle-replica.webp", width: 2000, height: 1250, alt: "A food replica bowl of noodles being detailed with a fine brush, Replica Gallery wordmark", chapter: "craft" },
       { type: "image", src: "/images/work/replica-gallery/02-plate.webp", width: 2000, height: 1250, alt: "Plate of noodles held up to show the Replica Gallery mark on its base", chapter: "craft" },
       {
