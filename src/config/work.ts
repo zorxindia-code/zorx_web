@@ -242,8 +242,15 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       ],
       gallery: [
       { type: "image", src: "/images/work/yeet-resto-cafe/01-logo.webp", width: 2000, height: 1250, alt: "Yeet Resto Cafe logo in raised red and white lettering on red", chapter: "identity" },
-      { type: "image", src: "/images/work/yeet-resto-cafe/02-website-laptop.webp", width: 1080, height: 1440, alt: "Yeet Resto Cafe website home page on a laptop resting on a red velvet chair", chapter: "website" },
-      { type: "image", src: "/images/work/yeet-resto-cafe/03-website-phone.webp", width: 1080, height: 1440, alt: "Yeet Resto Cafe website home page on a phone, against a red grid", chapter: "website" },
+      {
+        type: "image",
+        src: "/images/work/yeet-resto-cafe/02-website-laptop.webp",
+        width: 1080,
+        height: 1440,
+        alt: "Yeet Resto Cafe website home page on a laptop resting on a red velvet chair",
+        chapter: "website",
+        beside: { src: "/images/work/yeet-resto-cafe/03-website-phone.webp", width: 1080, height: 1440, alt: "Yeet Resto Cafe website home page on a phone, against a red grid" },
+      },
       { type: "image", src: "/images/work/yeet-resto-cafe/04-takeaway-bag.webp", width: 1585, height: 992, alt: "Yellow Yeet Resto Cafe takeaway bag with the logo and food icons, on a red grid", chapter: "packaging" },
       { type: "image", src: "/images/work/yeet-resto-cafe/05-business-cards.webp", width: 2000, height: 1251, alt: "Yeet Resto Cafe business cards, front and back", chapter: "stationery" },
       { type: "image", src: "/images/work/yeet-resto-cafe/06-letterhead.webp", width: 1600, height: 1000, alt: "Yeet Resto Cafe letterhead beside a burger and fries", chapter: "stationery" },
