@@ -232,6 +232,13 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
           description:
             "Clear drink cups printed in the brand's red: the YEET wordmark on one side, a round “100% fresh and made with pure love” badge on the other.",
         },
+        {
+          id: "stickers",
+          label: "Sticker pack",
+          title: "Little pieces of personality.",
+          description:
+            "A pack of die-cut stickers drawn from the brand's playful icons — smiling characters, fries, a soft drink and the bold Yeet E — sealed in a clear bag topped with the logo.",
+        },
       ],
       gallery: [
       { type: "image", src: "/images/work/yeet-resto-cafe/01-logo.webp", width: 2000, height: 1250, alt: "Yeet Resto Cafe logo in raised red and white lettering on red", chapter: "identity" },
@@ -242,6 +249,7 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       { type: "image", src: "/images/work/yeet-resto-cafe/06-letterhead.webp", width: 1600, height: 1000, alt: "Yeet Resto Cafe letterhead beside a burger and fries", chapter: "stationery" },
       { type: "image", src: "/images/work/yeet-resto-cafe/07-envelopes.webp", width: 2000, height: 1251, alt: "Red and yellow Yeet Resto Cafe envelopes on a red grid", chapter: "stationery" },
       { type: "image", src: "/images/work/yeet-resto-cafe/08-juice-cups.webp", width: 2000, height: 1250, alt: "Two iced drinks in clear cups printed with the Yeet logo and a “made with pure love” badge", chapter: "cups" },
+      { type: "image", src: "/images/work/yeet-resto-cafe/09-stickers.webp", width: 1600, height: 1001, alt: "Clear bag of Yeet stickers — smiling characters, fries, a drink and the Yeet E — on a red grid", chapter: "stickers" },
       ],
     },
   },

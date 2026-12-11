@@ -52,7 +52,7 @@ export const OFFICES: readonly Office[] = [
   {
     id: "india",
     country: "India",
-    address: ["KFC Building 1st Floor, Kunthipuzha", "Mannarkkad", "Palakkad - 678762"],
+    address: ["KFC Building 1st Floor, Kunthipuzha", "Mannarkkad", "Palakkad - 678582"],
     phone: "+91 97781 75804",
     email: null,
   },
