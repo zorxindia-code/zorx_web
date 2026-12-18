@@ -44,6 +44,9 @@ export const ASSETS = {
    *     -g 2 -keyint_min 1 -sc_threshold 0 -tune stillimage -movflags +faststart
    */
   loader: "/videos/optimized/loading-bird-ice.mp4",
+  /** The clip's first frame (4.5 KB), lifted to Ice Blue as browsers show the
+   *  video: the bird is there from the first paint, before the clip arrives. */
+  loaderPoster: "/videos/optimized/loading-bird-ice-poster.webp",
   loaderDuration: 4.004,
 
   /**

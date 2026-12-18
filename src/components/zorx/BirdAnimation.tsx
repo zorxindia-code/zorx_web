@@ -13,6 +13,7 @@ export function BirdAnimation({ ref }: { ref: Ref<HTMLVideoElement> }) {
       ref={ref}
       className="zorx-loader"
       src={ASSETS.loader}
+      poster={ASSETS.loaderPoster}
       autoPlay
       muted
       loop

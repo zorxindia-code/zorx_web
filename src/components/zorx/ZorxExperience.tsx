@@ -57,7 +57,12 @@ export default function ZorxExperience() {
       const html = document.documentElement;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      // The homepage always starts at the top (the intro), never where a reload
+      // left it. Through ScrollTrigger: it keeps its own copy of the setting and
+      // writes it back on every refresh — a plain history.scrollRestoration
+      // = "manual" was reset to "auto" by the first refresh, so a reload
+      // reopened mid-page (the head script sets it before first paint too).
+      ScrollTrigger.clearScrollMemory("manual");
       window.scrollTo(0, 0);
       const returnTo = takeHomeReturn();
       if (returnTo) html.dataset.zorxReturn = "";
@@ -217,6 +222,7 @@ export default function ZorxExperience() {
         cancelAnimationFrame(restoreFrame);
         delete html.dataset.zorxReturn;
         delete html.dataset.zorxArrive;
+        ScrollTrigger.clearScrollMemory("auto"); // other pages: the browser's own restoration
       };
     },
     { scope: root },

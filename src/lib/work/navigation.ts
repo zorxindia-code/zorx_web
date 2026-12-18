@@ -71,7 +71,9 @@ export function takeHomeReturn(): (() => number) | null {
   };
 }
 
-/** Inline, before first paint (root layout): a history return to the homepage
- *  after a reload hides the page at once, so the preloader never shows. Same
- *  rule as takeHomeReturn. ZorxExperience removes the flag. */
-export const HOME_RETURN_SCRIPT = `try{var n=performance.getEntriesByType("navigation")[0];if(location.pathname==="/"&&n&&n.type==="back_forward"&&sessionStorage.getItem("${HOME_RETURN_KEY}")!==null)document.documentElement.setAttribute("data-zorx-return","")}catch(e){}`;
+/** Inline, before first paint (root layout). On the homepage: the browser must
+ *  not restore an old scroll position (the intro starts at the top), and a
+ *  history return to the homepage after a reload hides the page at once, so the
+ *  preloader never shows (same rule as takeHomeReturn; ZorxExperience removes
+ *  the flag). */
+export const HOME_RETURN_SCRIPT = `try{if(location.pathname==="/"&&"scrollRestoration" in history)history.scrollRestoration="manual";var n=performance.getEntriesByType("navigation")[0];if(location.pathname==="/"&&n&&n.type==="back_forward"&&sessionStorage.getItem("${HOME_RETURN_KEY}")!==null)document.documentElement.setAttribute("data-zorx-return","")}catch(e){}`;
