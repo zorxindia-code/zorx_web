@@ -112,12 +112,27 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
               ) : (
                 <span />
               )}
-              {page.website ? (
-                <a href={page.website} target="_blank" rel="noopener noreferrer" className="zorx-project-link zorx-project-visit zorx-cta-host">
-                  <span className="zorx-cta">Visit website</span>
-                  <Arrow dir="out" />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
+              {page.links.length > 0 ? (
+                <ul className="zorx-project-external" aria-label="External links">
+                  {page.links.map(({ label, href }) => (
+                    <li key={label}>
+                      {isWebUrl(href) ? (
+                        <a href={href} target="_blank" rel="noopener noreferrer" className="zorx-project-link zorx-project-visit zorx-cta-host">
+                          <span className="zorx-cta">{label}</span>
+                          <Arrow dir="out" />
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : (
+                        // not available yet: shown, announced as unavailable, never navigates
+                        <span className="zorx-project-link zorx-project-visit" role="link" aria-disabled="true">
+                          <span>{label}</span>
+                          <Arrow dir="out" />
+                          <span className="sr-only"> (not available yet)</span>
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               ) : (
                 slots && (
                   <span className="zorx-project-link zorx-project-visit" data-slot="" title="Website link to be supplied">
@@ -207,6 +222,16 @@ function ZoomButton({ index, alt, children }: { index: number; alt: string; chil
       {children}
     </button>
   );
+}
+
+/** An absolute http(s) URL (anything else shows the link disabled). */
+function isWebUrl(href: string | null): href is string {
+  if (!href) return false;
+  try {
+    return /^https?:$/.test(new URL(href).protocol);
+  } catch {
+    return false;
+  }
 }
 
 /** Consecutive gallery items of the same chapter, with that chapter (if any). */

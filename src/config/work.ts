@@ -50,6 +50,13 @@ export interface ProjectChapter {
   description: string;
 }
 
+export interface ProjectLink {
+  /** e.g. "Visit website" (shown in capitals, with the ↗ arrow). */
+  label: string;
+  /** http(s) URL; null = not available yet (shown disabled, not clickable). */
+  href: string | null;
+}
+
 export interface ProjectPageContent {
   /** Short editorial title on the page (e.g. "BOAT"); the full `title` otherwise. */
   displayTitle?: string;
@@ -59,8 +66,9 @@ export interface ProjectPageContent {
   services: readonly string[];
   /** About 35–60 words. */
   description: string | null;
-  /** The client's live site (opens in a new tab). */
-  website: string | null;
+  /** External links beside Next project, in order (each opens in a new tab).
+   *  A link whose href is null shows disabled until a URL is added. */
+  links: readonly ProjectLink[];
   /** Images and videos in order. The design's first item is portrait 3 : 4
    *  (export 1080 × 1440 or larger); the rest any ratio. */
   gallery: readonly ProjectMedia[];
@@ -109,7 +117,10 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       year: "2026",
       services: ["Branding", "Website", "Graphic design", "Digital Marketing"],
       description: null,
-      website: "https://boatseafood.com/",
+      links: [
+        { label: "Visit website", href: "https://boatseafood.com/" },
+        { label: "Visit Instagram", href: "https://www.instagram.com/boat_seafood_/" },
+      ],
       // Editorial captions written from the supplied mockups (draft copy, 2026-12-10).
       chapters: [
         {
@@ -194,7 +205,10 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       // What the supplied mockups show ZORX made; confirm with the team.
       services: ["Branding", "Website", "Packaging", "Stationery"],
       description: null,
-      website: "https://yeetresto.com/",
+      links: [
+        { label: "Visit website", href: "https://yeetresto.com/" },
+        { label: "Visit Instagram", href: null }, // to be supplied
+      ],
       // Editorial captions for the supplied mockups (draft copy, 2026-12-10).
       chapters: [
         {
@@ -273,7 +287,10 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       // What the supplied mockups show ZORX made; confirm with the team.
       services: ["Branding", "Brand applications", "Stationery", "Social media"],
       description: null,
-      website: "https://replicagallery.com/",
+      links: [
+        { label: "Visit website", href: "https://replicagallery.com/" },
+        { label: "Visit Instagram", href: "https://www.instagram.com/replicagalleryuae/" },
+      ],
       // Editorial captions for the supplied mockups (draft copy, 2026-12-10).
       chapters: [
         {
@@ -372,7 +389,8 @@ export const FEATURED_WORK: readonly FeaturedProject[] = [
       // What the supplied mockups show ZORX made; confirm with the team.
       services: ["Mascot design", "Character branding", "Merchandise", "Print design"],
       description: null,
-      website: null,
+      // URL as supplied by ZORX (2026-12-18).
+      links: [{ label: "Visit CATBO", href: "https://www.instagram.com/boat_seafood_/" }],
       // Editorial captions for the supplied mockups (draft copy, 2026-12-10).
       // Not shown: catbo-3 ("360 View" — a slide holding a 360.mp4 placeholder)
       // and catbo-9 ("Animated Series" — an empty video frame): their videos

@@ -198,6 +198,32 @@
   grid-column: 2;
   justify-self: start;
 }
+/* the external links (Visit website · Visit Instagram …): one line, wrapping
+   only where the column is too narrow */
+.zorx-project-external {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: max(24px, calc(40 * var(--u)));
+  row-gap: 0.25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* a link without its URL yet: visible, inert (native not-allowed cursor in
+   place of the bird) */
+.zorx-project-link[aria-disabled="true"] {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+html.zorx-cursor-on .zorx-project-link[aria-disabled="true"],
+html.zorx-cursor-on .zorx-project-link[aria-disabled="true"] * {
+  cursor: not-allowed !important;
+}
+html:has(.zorx-project-link[aria-disabled="true"]:hover) .zorx-cursor {
+  opacity: 0;
+}
 
 /* marked placeholders (non-indexable builds only) */
 .zorx-project [data-slot] {
@@ -453,7 +479,9 @@
   .zorx-project-nav {
     order: 3;
     padding: 1.5rem 0 max(1.75rem, env(safe-area-inset-bottom));
-    grid-template-columns: minmax(5.5rem, 28%) minmax(0, 1fr);
+    /* never narrower than Next project, and never touching the external links */
+    grid-template-columns: minmax(max-content, 28%) minmax(0, 1fr);
+    column-gap: 1.5rem;
   }
   .zorx-project-nav .zorx-project-link {
     min-height: 44px;
@@ -492,6 +520,16 @@
   .zorx-project-nav {
     grid-template-columns: auto auto;
     justify-content: space-between;
+  }
+}
+@media (max-width: 359px) {
+  /* two or more external links: on their own line under Next project */
+  .zorx-project-nav:has(.zorx-project-external > li + li) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.25rem;
+  }
+  .zorx-project-nav:has(.zorx-project-external > li + li) > :nth-child(2) {
+    grid-column: 1;
   }
 }
 
