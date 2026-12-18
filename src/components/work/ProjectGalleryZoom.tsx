@@ -39,10 +39,25 @@ export function ProjectGalleryZoom({ items }: { items: ViewerItem[] }) {
       );
     };
     const warm = () => void loadViewer().then((V) => setImageViewer(() => V), () => (viewer = null));
+    // Each image's loader (ZoomButton) goes once the image has loaded, or failed.
+    const loaded = (img: HTMLImageElement) => img.closest("[data-zoom]")?.setAttribute("data-loaded", "");
+    const onLoad = (e: Event) => loaded(e.target as HTMLImageElement);
+    const imgs = Array.from(g.querySelectorAll<HTMLImageElement>("[data-zoom] > img"));
+    for (const img of imgs) {
+      if (img.complete) loaded(img);
+      else {
+        img.addEventListener("load", onLoad, { once: true });
+        img.addEventListener("error", onLoad, { once: true });
+      }
+    }
     g.addEventListener("click", onClick);
     g.addEventListener("pointerover", warm, { once: true });
     g.addEventListener("focusin", warm, { once: true });
     return () => {
+      for (const img of imgs) {
+        img.removeEventListener("load", onLoad);
+        img.removeEventListener("error", onLoad);
+      }
       g.removeEventListener("click", onClick);
       g.removeEventListener("pointerover", warm);
       g.removeEventListener("focusin", warm);

@@ -132,7 +132,7 @@ export default function ImageViewer({ items, start, trigger, onClose }: Props) {
       fit();
       apply();
       const it = items[i];
-      const low = trigger(i)?.querySelector("img");
+      const low = trigger(i)?.querySelector<HTMLImageElement>(":scope > img"); // the gallery image, not its loader
       const lowSrc = low?.complete && low.naturalWidth ? low.currentSrc : "";
       im.src = lowSrc || it.src;
       if (lowSrc && lowSrc !== new URL(it.src, location.href).href) {

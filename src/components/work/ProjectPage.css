@@ -251,6 +251,7 @@ html:has(.zorx-project-link[aria-disabled="true"]:hover) .zorx-cursor {
 }
 /* each image opens the fullscreen viewer (ProjectGalleryZoom): a plain button */
 .zorx-project-zoom {
+  position: relative;
   display: block;
   width: 100%;
   margin: 0;
@@ -261,6 +262,23 @@ html:has(.zorx-project-link[aria-disabled="true"]:hover) .zorx-cursor {
   color: inherit;
   font: inherit;
   cursor: zoom-in;
+}
+/* the loader behind a gallery image while it loads; gone once it has */
+.zorx-project-loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.zorx-project-zoom > img {
+  position: relative; /* paints over the loader */
+}
+.zorx-project-loader .zorx-loading-sun {
+  width: var(--sun-w); /* not the gallery's full-width image rule */
+}
+.zorx-project-zoom[data-loaded] .zorx-project-loader {
+  display: none;
 }
 .zorx-project-zoom:focus-visible {
   outline: 2px solid var(--zorx-ice);

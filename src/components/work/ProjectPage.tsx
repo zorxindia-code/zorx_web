@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { servicesFont } from "@/components/services/font";
+import { LoadingIndicator } from "@/components/ui/LoadingIndicator";
 import { INDEXABLE } from "@/config/seo";
 import { nextProject, projectPath, type ProjectWithPage } from "@/lib/work/projects";
 import type { ProjectChapter, ProjectMedia } from "@/config/work";
@@ -215,10 +216,15 @@ export default function ProjectPage({ project }: { project: ProjectWithPage }) {
   );
 }
 
-/** A gallery image as the button that opens it in the fullscreen viewer (ProjectGalleryZoom). */
+/** A gallery image as the button that opens it in the fullscreen viewer (ProjectGalleryZoom).
+ *  The ZORX loader sits behind the image until it has loaded (data-loaded, set by
+ *  ProjectGalleryZoom); the image paints over it as it arrives. */
 function ZoomButton({ index, alt, children }: { index: number; alt: string; children: ReactNode }) {
   return (
     <button type="button" className="zorx-project-zoom" data-zoom={index} aria-haspopup="dialog" aria-label={`${alt} — view full screen`}>
+      <span className="zorx-project-loader" aria-hidden="true">
+        <LoadingIndicator size={32} />
+      </span>
       {children}
     </button>
   );
