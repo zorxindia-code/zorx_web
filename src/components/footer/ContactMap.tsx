@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import type { Office } from "@/config/contact";
+import { DEFAULT_OFFICE, type Office } from "@/config/contact";
 import { MAP_INTERACTION_TUNING } from "@/config/mapInteraction";
 import { BIRD_BOX, BIRD_PATH, MAP_H, MAP_IMAGE, MAP_MARKERS, MAP_W, MARKER } from "@/lib/contactMap";
 import MapMotion from "./MapMotion";
@@ -50,7 +50,12 @@ export default function ContactMap({ offices }: { offices: readonly Office[] }) 
       >
         {MAP_INTERACTION_TUNING.enableFlightTrail && <polyline className="zorx-map-trail" points="" />}
         {pins.map((p) => (
-          <g key={p.id} data-map-marker={p.id} transform={`translate(${p.at.x} ${p.at.y})`}>
+          <g
+            key={p.id}
+            data-map-marker={p.id}
+            data-active={p.id === DEFAULT_OFFICE ? "" : undefined}
+            transform={`translate(${p.at.x} ${p.at.y})`}
+          >
             <circle r={MARKER.ring} className="zorx-map-pin-pulse" />
             <circle r={MARKER.ring} className="zorx-map-pin-pulse zorx-map-pin-pulse-late" />
             {/* radar: the active office only */}

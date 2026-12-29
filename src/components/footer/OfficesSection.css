@@ -69,6 +69,10 @@
 .zorx-office-line-in {
   display: block;
 }
+/* OfficesSection emailText: the domain wraps as one box (after the @ first) */
+.zorx-office-email-domain {
+  display: inline-block;
+}
 .zorx-office-nowrap {
   white-space: nowrap; /* a run joined by non-breaking spaces in config */
 }

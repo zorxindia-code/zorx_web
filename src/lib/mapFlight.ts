@@ -218,7 +218,10 @@ function frame(now: number) {
   const settled =
     owner === "cursor" && !orbit && w < 0.01 && Math.abs(bird.bank) < 0.005 &&
     Math.hypot(target.x - bird.x, target.y - bird.y) < 0.25 && Math.hypot(bird.vx, bird.vy) < 1;
-  if (!settled) schedule();
+  // reduced motion: the map's bird rests beside its pin — nothing to animate until
+  // the goal, the size or the visibility changes (each of those wakes the loop)
+  const resting = still && owner === "auto" && goal;
+  if (!settled && !resting) schedule();
 }
 
 function render(m: DOMMatrix) {
@@ -297,6 +300,30 @@ function release() {
   ctx?.trail?.setAttribute("points", "");
 }
 
+/**
+ * The map's resting view: the bird is already circling the goal pin — no fly-in,
+ * no spiral. It is placed exactly where the steady orbit carries it (the position
+ * trails its point on the circle by atan(ωτ), the heading trails the flight
+ * direction by ωτ, banked into the turn), so the first frames don't move it.
+ */
+function perch(id: OfficeId) {
+  const c = PINS[id], r = U(T.finalOrbitRadius), omega = TAU * T.orbitRevsPerSecond, dir = 1;
+  const phi = -Math.PI / 2; // above the pin
+  bird.x = c.x + Math.cos(phi) * r;
+  bird.y = c.y + Math.sin(phi) * r;
+  bird.vx = -Math.sin(phi) * omega * r * dir;
+  bird.vy = Math.cos(phi) * omega * r * dir;
+  bird.heading = wrap(Math.atan2(bird.vy, bird.vx) - dir * omega * T.rotationSmoothing);
+  bird.bank = dir * Math.min(1, omega / 6);
+  bird.known = true;
+  orbit = { id, theta: wrap(phi + dir * Math.atan(omega * T.orbitSmoothing)), dir, r0: r, t: T.spiralDuration };
+  w = 1;
+  fading = 0;
+  show("auto");
+  const m = ctm();
+  if (m) render(m); // drawn in place before it is first painted
+}
+
 /** The autonomous bird enters from the office columns' side (the left). */
 function startAuto(goal: OfficeId) {
   if (!bird.known) {
@@ -334,7 +361,7 @@ export const mapBird = {
     });
     resize.observe(c.container);
     window.addEventListener("scroll", wake, { passive: true });
-    if (spotlight.goal && owner !== "cursor") startAuto(spotlight.goal);
+    if (spotlight.goal && owner !== "cursor") perch(spotlight.goal);
   },
   detach(c: MapContext) {
     if (ctx !== c) return;

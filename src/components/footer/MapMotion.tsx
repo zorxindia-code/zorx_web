@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { useEffect, useRef, type ReactNode } from "react";
 import { MAP_INTERACTION_TUNING as T } from "@/config/mapInteraction";
 import { mapBird } from "@/lib/mapFlight";
-import { spotlight, type OfficeId } from "@/lib/officeSpotlight";
+import { REST_OFFICE, spotlight, type OfficeId } from "@/lib/officeSpotlight";
 
 const PLACE: Record<OfficeId, string> = { uae: "Dubai, UAE", india: "Kerala, India" };
 
@@ -25,6 +25,11 @@ const PLACE: Record<OfficeId, string> = { uae: "Dubai, UAE", india: "Kerala, Ind
  *    revolution or per scroll) its city / address lines rise into their masks;
  *    a brief gap with no office (pointer passing from a column to a pin) is not
  *    a change; a rapid switch kills the running reveal and settles every line
+ *  - resting office (config DEFAULT_OFFICE): active whenever no office is
+ *    hovered / near / selected — from the first render (server markup), with
+ *    the map's bird already circling its pin; after an interaction it returns
+ *    once nothing has been active for the settle delay (a brief gap keeps the
+ *    office that was active: no flicker between a column and its pin)
  *  - touch: a tap on an office column selects it (like its pin)
  *  - pulses run only while the map is on screen
  */
@@ -58,7 +63,7 @@ export default function MapMotion({ className, children }: { className: string; 
 
     // ---------------------------------------------------------------- address reveal
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let shown: OfficeId | null = null; // the office whose lines were last revealed
+    let shown: OfficeId | null = REST_OFFICE; // the office whose lines were last revealed (the resting one is already in place)
     let toDefault = 0;
     let reveal: gsap.core.Tween | null = null;
     const allLines = () => section.querySelectorAll<HTMLElement>("[data-reveal-line]");
@@ -97,8 +102,8 @@ export default function MapMotion({ className, children }: { className: string; 
     };
 
     // ---------------------------------------------------------------- spotlight → DOM
-    const paint = () => {
-      const a = spotlight.active, sel = spotlight.get("selection");
+    let resting = 0;
+    const apply = (a: OfficeId | null) => {
       if (a) {
         section.dataset.activeOffice = a;
         root.dataset.active = a;
@@ -107,12 +112,19 @@ export default function MapMotion({ className, children }: { className: string; 
         delete root.dataset.active;
       }
       markers.forEach((m) => (m.dataset.mapMarker === a ? (m.dataset.active = "") : delete m.dataset.active));
-      pins.forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.pin === sel)));
-      if (status) status.textContent = sel ? `${PLACE[sel]} office selected` : "";
       track(a);
     };
-    const unsub = spotlight.subscribe(paint);
-    paint();
+    const paint = (initial?: boolean) => {
+      const a = spotlight.active, sel = spotlight.get("selection");
+      window.clearTimeout(resting);
+      if (a || !REST_OFFICE) apply(a);
+      else if (initial) apply(REST_OFFICE);
+      else resting = window.setTimeout(() => apply(REST_OFFICE), T.defaultStateDelayMs);
+      pins.forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.pin === sel)));
+      if (status) status.textContent = sel ? `${PLACE[sel]} office selected` : "";
+    };
+    const unsub = spotlight.subscribe(() => paint());
+    paint(true);
 
     // ---------------------------------------------------------------- pins: select
     const select = (id: OfficeId | null) => spotlight.set("selection", id);
@@ -185,6 +197,7 @@ export default function MapMotion({ className, children }: { className: string; 
       unsub();
       window.clearTimeout(timer);
       window.clearTimeout(toDefault);
+      window.clearTimeout(resting);
       settle();
       offs.forEach((f) => f());
       root.removeEventListener("click", onPin);
@@ -198,7 +211,7 @@ export default function MapMotion({ className, children }: { className: string; 
   }, []);
 
   return (
-    <div ref={box} className={className} data-cursor-zone="map">
+    <div ref={box} className={className} data-cursor-zone="map" data-active={REST_OFFICE ?? undefined}>
       {children}
     </div>
   );

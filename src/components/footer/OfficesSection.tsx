@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { servicesFont } from "@/components/services/font";
-import { OFFICES, type Office } from "@/config/contact";
+import { DEFAULT_OFFICE, OFFICES, type Office } from "@/config/contact";
 import ContactMap from "./ContactMap";
 import "./OfficesSection.css";
 
@@ -14,15 +14,22 @@ import "./OfficesSection.css";
  * it (rise + fade) when its office becomes the active one; without JS or with
  * reduced motion the lines are simply there.
  *
- * Each column: CONTACT, country and address at the top; phone and email in a
- * lower group pushed to the column's foot (the map's bottom edge on desktop),
+ * The resting office (DEFAULT_OFFICE) is marked active in the server markup, so
+ * it is highlighted from the first paint; MapMotion takes the attribute over.
+ *
+ * Each column: CONTACT, country and address at the top; email and phone (in
+ * that order) in a lower group pushed to the column's foot (the map's bottom edge on desktop),
  * so different address lengths never move it. When any office has an email,
  * the others keep an empty line in its place, so the phones share a baseline.
  */
 const ANY_EMAIL = OFFICES.some((o) => o.email);
 export default function OfficesSection() {
   return (
-    <section className={`zorx-offices ${servicesFont.variable}`} aria-labelledby="zorx-offices-title">
+    <section
+      className={`zorx-offices ${servicesFont.variable}`}
+      aria-labelledby="zorx-offices-title"
+      data-active-office={DEFAULT_OFFICE ?? undefined}
+    >
       <h2 id="zorx-offices-title" className="sr-only">
         Our offices — Dubai, UAE and Kerala, India
       </h2>
@@ -50,17 +57,17 @@ function OfficeColumn({ office }: { office: Office }) {
       )}
       {(office.phone || ANY_EMAIL) && (
         <div className="zorx-office-reach">
+          {office.email ? (
+            <a className="zorx-office-link" href={`mailto:${office.email}`}>
+              {emailText(office.email)}
+            </a>
+          ) : (
+            ANY_EMAIL && <span className="zorx-office-link" aria-hidden="true">{"\u00a0"}</span>
+          )}
           {office.phone && (
             <a className="zorx-office-link" href={`tel:${office.phone.replace(/[^\d+]/g, "")}`}>
               {office.phone}
             </a>
-          )}
-          {office.email ? (
-            <a className="zorx-office-link" href={`mailto:${office.email}`}>
-              {office.email}
-            </a>
-          ) : (
-            ANY_EMAIL && <span className="zorx-office-link" aria-hidden="true">{"\u00a0"}</span>
           )}
         </div>
       )}
@@ -76,6 +83,32 @@ function Line({ text }: { text: string }) {
         {keepTogether(text)}
       </span>
     </span>
+  );
+}
+
+/**
+ * An email address too wide for its column wraps only where style guides allow,
+ * never mid-word: first after the @ (info@ / zorxinteractiveagency.com); the
+ * domain, kept together in its own box, breaks before a dot only when even it
+ * alone is wider than the column.
+ */
+function emailText(email: string): ReactNode {
+  const at = email.lastIndexOf("@");
+  if (at < 0) return email;
+  const domain = email.slice(at + 1).split(/(?=\.)/);
+  return (
+    <>
+      {email.slice(0, at + 1)}
+      <wbr />
+      <span className="zorx-office-email-domain">
+        {domain.map((part, i) => (
+          <Fragment key={i}>
+            {i > 0 && <wbr />}
+            {part}
+          </Fragment>
+        ))}
+      </span>
+    </>
   );
 }
 

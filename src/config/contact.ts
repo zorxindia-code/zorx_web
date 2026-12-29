@@ -23,7 +23,8 @@
 /**
  * Offices — the footer's contact columns (ids also key the map's pins).
  *
- * Addresses and phone numbers as supplied by ZORX (2026-11-18); no email yet.
+ * Addresses and phone numbers as supplied by ZORX (2026-11-18); the shared email
+ * address as supplied (2026-12-29), shown above each phone number.
  * A column shows only the lines that are filled in; the phone is written for
  * people (grouped digits) and dialled from its digits (tel:), an email would
  * become a mailto: link. The map pins (Dubai, Kerala) are part of the map
@@ -47,16 +48,25 @@ export const OFFICES: readonly Office[] = [
     // sets it nowrap): a narrow column breaks after "Road -", not before "Dubai"
     address: ["Office No 147, Emarat Atrium,", "Sheikh Zayed Road - E11\u00a0-\u00a0Dubai"],
     phone: "+971 54 396 2660",
-    email: null,
+    email: "info@zorxinteractiveagency.com",
   },
   {
     id: "india",
     country: "India",
     address: ["KFC Building 1st Floor, Kunthipuzha", "Mannarkkad", "Palakkad - 678582"],
     phone: "+91 97781 75804",
-    email: null,
+    email: "info@zorxinteractiveagency.com",
   },
 ];
+
+/**
+ * The office the contact map rests on (an OFFICES id): the active office whenever
+ * no office is hovered, focused or selected — highlighted from the first render,
+ * with the map's bird already circling its pin. Interacting with another office
+ * moves the spotlight and the bird there; when it ends, both come back here.
+ * null: no resting office (both columns readable, no bird until an interaction).
+ */
+export const DEFAULT_OFFICE: string | null = "uae";
 
 /** LET'S TALK opens a WhatsApp chat with this number (the India office's). */
 export const CONTACT_WHATSAPP = "+91 97781 75804";
