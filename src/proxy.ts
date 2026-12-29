@@ -19,7 +19,9 @@ export function proxy(request: NextRequest) {
     slug = decodeURIComponent(raw);
   } catch {} // malformed escape: not a project either
   if (findLiveProject(slug)) return NextResponse.next();
-  return NextResponse.rewrite(new URL("/404", request.url));
+  // Status set explicitly: Vercel serves the rewritten /404 as a static file,
+  // which would otherwise keep a 200.
+  return NextResponse.rewrite(new URL("/404", request.url), { status: 404 });
 }
 
 export const config = {
