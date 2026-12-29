@@ -430,6 +430,30 @@ export default function ServicesSection() {
     };
     allVideos.forEach((v) => v.addEventListener("ended", onEnded));
 
+    // ---------------------------------------------------------- label ink
+    // The visible label is an SVG copy of the HTML text (see .zorx-service-ink).
+    // Its glyphs take their x positions from the HTML text's own layout, so both
+    // copies share kerning and letter-spacing exactly — WebKit lays SVG text out
+    // differently (it adds letter-spacing again), which would let them drift.
+    // Re-synced whenever a label's box changes: font load, resize, and every
+    // frame of the 500 → 700 weight transition.
+    const range = document.createRange();
+    const syncInk = (label: HTMLElement) => {
+      const text = label.querySelector(".zorx-service-text")?.firstChild;
+      const ink = label.querySelector(".zorx-service-ink text");
+      if (!(text instanceof Text) || !ink) return;
+      const left = label.getBoundingClientRect().left;
+      const xs: string[] = [];
+      for (let i = 0; i < text.length; i++) {
+        range.setStart(text, i);
+        range.setEnd(text, i + 1);
+        xs.push((range.getBoundingClientRect().left - left).toFixed(2));
+      }
+      ink.setAttribute("x", xs.join(" "));
+    };
+    const inkSync = new ResizeObserver((es) => es.forEach((e) => syncInk(e.target as HTMLElement)));
+    root.querySelectorAll<HTMLElement>(".zorx-service-label").forEach((l) => inkSync.observe(l));
+
     // ---------------------------------------------------------- input → want
     const activate = (id: string, delay: number) => {
       if (active === id) return;
@@ -577,6 +601,7 @@ export default function ServicesSection() {
       window.clearTimeout(releaseTimer);
       far.disconnect();
       unlock.disconnect();
+      inkSync.disconnect();
       gsap.killTweensOf([...allVideos, ...stills.values(), ...[...grips.values()].map((g) => g.el)]);
       grips.forEach((g) => g.ctl.hide());
       allVideos.forEach((v) => {

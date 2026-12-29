@@ -478,15 +478,20 @@ html.zorx-locked body {
 /* Outfit. Outlined (500) by default; solid bold black (700) when active — the
    variable font interpolates the weight. The bird is placed after the intent
    delay, so it measures the settled bold width.
-   The outline is a 1px ring drawn OUTSIDE the glyph's union shape: eight 1px
-   text-shadows (a round dilation) under the Ice Blue fill. Not -webkit-text-stroke:
-   Outfit, as a variable font, keeps overlapping contours (N = two stems + a
-   separate diagonal; also A, M, W, K…), and a stroke traces each contour — the
-   diagonal's sharp tips stuck out past the cap line and baseline as spikes, and
-   browsers ignore stroke-linejoin on HTML text. Shadows follow only the outer
-   edge, so tips, overlaps and letter collisions (R into A) are clean. One text
-   layer. */
+   Two copies of the same live text, one layout:
+   - .zorx-service-text: the real HTML text (layout, selection, accessible name),
+     painted transparent;
+   - .zorx-service-ink: an SVG <text> on the same baseline that draws it — Ice
+     Blue fill over a stroke (paint-order), so only the stroke's outer half shows.
+   Why SVG: Outfit keeps overlapping contours (N = two stems + a separate
+   diagonal; R, E, K, T likewise), and a stroke traces every contour. Where two
+   of them meet at a sharp angle the default miter join (limit 4) shoots a
+   spike out past the cap line / baseline (N tips, R's foot into the A, K).
+   SVG text honours stroke-miterlimit in every engine — HTML text-stroke does
+   not — and a limit of 2 bevels only those < 60° joins; square corners stay
+   mitred. The letterforms themselves are untouched. */
 .zorx-service-label {
+  position: relative;
   display: inline-block;
   font-family: var(--font-services), ui-sans-serif, sans-serif;
   font-weight: 500;
@@ -495,16 +500,29 @@ html.zorx-locked body {
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--zorx-ice-art);
-  --o: var(--zorx-black);
-  /* Ring width: 1px at desktop sizes, easing to 0.75px at phone sizes — the
-     weight the old stroke actually rendered at (it thinned on small text). */
-  --w: clamp(0.75px, calc(0.625px + 0.0028em), 1px);
-  --d: calc(var(--w) * 0.7071); /* the same width at 45° */
-  text-shadow:
-    var(--w) 0 var(--o), calc(-1 * var(--w)) 0 var(--o), 0 var(--w) var(--o), 0 calc(-1 * var(--w)) var(--o),
-    var(--d) var(--d) var(--o), calc(-1 * var(--d)) var(--d) var(--o),
-    var(--d) calc(-1 * var(--d)) var(--o), calc(-1 * var(--d)) calc(-1 * var(--d)) var(--o);
   transition: color 0.25s ease, font-weight 0.25s ease;
+}
+.zorx-service-text {
+  color: transparent;
+}
+.zorx-service-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+.zorx-service-ink text {
+  fill: currentColor; /* the label's colour: Ice Blue → black when active */
+  stroke: var(--zorx-black);
+  /* Visible (outer) half: 1px at desktop sizes, easing to 0.75px at phone
+     sizes — the weight the original text-stroke rendered at there. */
+  stroke-width: calc(2 * clamp(0.75px, calc(0.625px + 0.0028em), 1px));
+  stroke-linejoin: miter;
+  stroke-miterlimit: 2;
+  paint-order: stroke fill;
 }
 .zorx-service-row[data-active] .zorx-service-label {
   color: var(--zorx-black);
