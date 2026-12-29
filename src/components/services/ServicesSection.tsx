@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { SERVICES, SERVICES_TUNING as T, type BirdClip, type ClipSources } from "@/config/services";
+import { DEFAULT_SERVICE, SERVICES, SERVICES_TUNING as T, type BirdClip, type ClipSources } from "@/config/services";
 import { placeBird } from "@/lib/services/placement";
 import { createGrip } from "@/lib/services/grip";
 import { prefersHevcAlpha } from "@/lib/videoSupport";
@@ -16,6 +16,11 @@ type Phase = "idle" | "entering" | "perched" | "exiting";
  * Editorial services selector. Hover (or tap) highlights a row immediately;
  * after an intentional delay its bird flies in and perches on the divider below
  * it; when the row is left, the bird takes off and flies out.
+ *
+ * At rest the DEFAULT_SERVICE row is active and its bird already perched: as
+ * the section approaches, the bird's resting-pose still is put on its perch
+ * (no entrance). It leaves like any perched bird; when the interaction ends
+ * the section returns to the default row, whose bird flies back in.
  *
  * One central controller, no React state:
  *  - input only sets which bird is WANTED (`want`)
@@ -37,9 +42,10 @@ export default function ServicesSection() {
     const src = (c: ClipSources) => (hevc ? c.hevc : c.webm);
 
     // ---------------------------------------------------------- state
-    let active: string | null = null; // highlighted row (input)
+    const home = DEFAULT_SERVICE && rows.has(DEFAULT_SERVICE) ? DEFAULT_SERVICE : null;
+    let active: string | null = home; // highlighted row (input) — the default row is rendered active
     let lingering: string | null = null; // row kept bold while its bird flies off
-    let want: string | null = null; // bird that should be out
+    let want: string | null = home; // bird that should be out (the default bird perches without an entrance)
     let phase: Phase = "idle";
     let current: string | null = null; // bird that is out
     let timer = 0;
@@ -54,7 +60,15 @@ export default function ServicesSection() {
     });
     const allVideos = [...pairs.values()].flatMap((p) => [p.enter, p.exit]);
     const P = (id: string) => pairs.get(id)!;
-    gsap.set(allVideos, { autoAlpha: 0 });
+    // Resting-pose stills (BirdClip.perched), shown in place of the enter clip's last frame.
+    const stills = new Map<string, HTMLImageElement>();
+    root.querySelectorAll<HTMLImageElement>("img[data-still]").forEach((i) => stills.set(i.dataset.still!, i));
+    /** The bird's perched visuals: its enter video and, if it has one, its still. */
+    const rest = (id: string): HTMLElement[] => {
+      const s = stills.get(id);
+      return s ? [P(id).enter, s] : [P(id).enter];
+    };
+    gsap.set([...allVideos, ...stills.values()], { autoAlpha: 0 });
 
     // Grip lines: the divider redrawn over a bird's own tail and cut away behind
     // its toes, frame by frame (BirdGrip, lib/services/grip). place() sizes it.
@@ -146,8 +160,8 @@ export default function ServicesSection() {
         clip.size,
         clip.grip?.perchY,
       );
-      const { enter, exit } = P(id);
-      gsap.set([enter, exit], { x: p.x, y: p.y, scale: p.scale, width: clip.meta.width, height: clip.meta.height });
+      const { exit } = P(id);
+      gsap.set([...rest(id), exit], { x: p.x, y: p.y, scale: p.scale, width: clip.meta.width, height: clip.meta.height });
       const g = gripOf(id)?.el;
       if (g && clip.grip) {
         // left/top (not a transform): the 1px line snaps to the divider's own pixel row
@@ -227,7 +241,9 @@ export default function ServicesSection() {
       shown = false;
       const token = ++seq;
       const grip = gripOf(id);
-      gsap.killTweensOf([enterV, exitV]);
+      gsap.killTweensOf([...rest(id), exitV]);
+      const still = stills.get(id);
+      if (still) gsap.set(still, { autoAlpha: 0 });
       if (grip) {
         gsap.killTweensOf(grip.el);
         grip.ctl.hide();
@@ -273,8 +289,8 @@ export default function ServicesSection() {
       const grip = gripOf(current);
       seq++;
       enterV.pause();
-      gsap.killTweensOf([enterV, exitV]);
-      gsap.set([enterV, exitV], { autoAlpha: 0 });
+      gsap.killTweensOf([...rest(current!), exitV]);
+      gsap.set([...rest(current!), exitV], { autoAlpha: 0 });
       if (grip) {
         gsap.killTweensOf(grip.el);
         grip.ctl.hide();
@@ -299,12 +315,12 @@ export default function ServicesSection() {
 
     function startExit() {
       const clip = clipOf(current);
-      const { enter: enterV, exit: exitV } = P(current!);
+      const { exit: exitV } = P(current!);
       const grip = gripOf(current);
       phase = "exiting";
-      gsap.killTweensOf([enterV, exitV]);
+      gsap.killTweensOf([...rest(current!), exitV]);
       if (!clip?.exit || reduce) {
-        gsap.to(enterV, { autoAlpha: 0, duration: T.fade, ease: "power1.out", onComplete: onExited });
+        gsap.to(rest(current!), { autoAlpha: 0, duration: T.fade, ease: "power1.out", onComplete: onExited });
         if (grip) gsap.to(grip.el, { opacity: 0, duration: T.fade, ease: "power1.out" });
         return;
       }
@@ -320,7 +336,8 @@ export default function ServicesSection() {
     }
 
     function takeOff(token: number) {
-      const { enter: enterV, exit: exitV } = P(current!);
+      const { exit: exitV } = P(current!);
+      const perched = rest(current!); // the enter clip's last frame, or the still
       const grip = gripOf(current);
       speed(exitV);
       onFrame(exitV, () => {
@@ -329,7 +346,7 @@ export default function ServicesSection() {
         // The divider follows the take-off frame by frame: behind the toes until
         // they push off it, then back behind the departing bird.
         grip?.ctl.follow(exitV, "exit");
-        gsap.to(enterV, { autoAlpha: 0, duration: T.handoff, ease: "none", delay: T.handoff * 0.5 });
+        gsap.to(perched, { autoAlpha: 0, duration: T.handoff, ease: "none", delay: T.handoff * 0.5 });
         // Last moments of the flight: fade, so nothing can linger at a clip edge
         // (timed from now, the real start, in real time at the playback rate).
         if (Number.isFinite(exitV.duration)) {
@@ -349,8 +366,8 @@ export default function ServicesSection() {
       if (phase !== "exiting") return;
       const { enter: enterV, exit: exitV } = P(current!);
       const grip = gripOf(current);
-      gsap.killTweensOf([enterV, exitV]);
-      gsap.set([enterV, exitV], { autoAlpha: 0 });
+      gsap.killTweensOf([...rest(current!), exitV]);
+      gsap.set([...rest(current!), exitV], { autoAlpha: 0 });
       if (grip) {
         gsap.killTweensOf(grip.el);
         grip.ctl.hide();
@@ -367,6 +384,41 @@ export default function ServicesSection() {
       current = null;
       phase = "idle";
       reconcile();
+    }
+
+    /**
+     * Put the default bird on its perch with no entrance: its resting-pose still,
+     * on the exact spot and in the exact pose its landing ends in. Runs as the
+     * section approaches (and again after its media were released); a no-op once
+     * anything else has happened. Shown at once if off screen — faded in briefly
+     * if the section is already in view, so it can't pop.
+     */
+    function perchHome() {
+      const clip = clipOf(home);
+      const still = home ? stills.get(home) : undefined;
+      if (!home || !clip?.perched || !still) return;
+      if (phase !== "idle" || active !== home || want !== home) return;
+      current = home;
+      phase = "entering"; // not yet shown: cancelled at once if another row is chosen
+      shown = false;
+      const token = ++seq;
+      if (!still.getAttribute("src")) still.src = clip.perched;
+      const ready = Promise.all([still.decode(), document.fonts.ready]).catch(() => {});
+      ready.then(() => {
+        if (token !== seq || phase !== "entering" || current !== home) return;
+        place(home); // after the font: the bold label's settled width
+        shown = true;
+        const r = root.getBoundingClientRect();
+        const inView = r.bottom > 0 && r.top < window.innerHeight;
+        const grip = gripOf(home);
+        grip?.ctl.hold("enter", grip.ctl.last("enter")); // the resting grip
+        if (inView) {
+          gsap.fromTo(still, { autoAlpha: 0 }, { autoAlpha: 1, duration: T.fade, ease: "power1.out" });
+          if (grip) gsap.fromTo(grip.el, { opacity: 0 }, { opacity: 1, duration: T.fade, ease: "power1.out" });
+        } else gsap.set(still, { autoAlpha: 1 });
+        phase = "perched";
+        reconcile();
+      });
     }
 
     // A clip's end only counts if it belongs to the bird that is out.
@@ -405,6 +457,8 @@ export default function ServicesSection() {
     };
 
     const deactivate = () => {
+      // With a default row, ending an interaction returns to it (its bird flies back in).
+      if (home) return activate(home, T.hoverDelayMs);
       window.clearTimeout(timer);
       if (!active) return;
       const id = active;
@@ -418,10 +472,20 @@ export default function ServicesSection() {
       if (pair && current !== id) gsap.set(pair.enter, { autoAlpha: 0 }); // un-stage
     };
 
+    // The default bird perches from a still, so its take-off clip isn't loaded
+    // yet: fetch it on the first sign of interaction, during the hover delay.
+    const primeHome = () => {
+      const clip = clipOf(home);
+      if (clip && current === home) loadExit(clip);
+    };
     let lastPointer = "mouse";
-    const onPointerDown = (e: PointerEvent) => (lastPointer = e.pointerType);
+    const onPointerDown = (e: PointerEvent) => {
+      lastPointer = e.pointerType;
+      primeHome();
+    };
     const onEnter = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      primeHome();
       activate((e.currentTarget as HTMLElement).dataset.service!, T.hoverDelayMs);
     };
     const onLeaveSection = (e: PointerEvent) => {
@@ -430,11 +494,12 @@ export default function ServicesSection() {
     const onClick = (e: MouseEvent) => {
       if (lastPointer === "mouse" || lastPointer === "pen") return; // hover handles mice
       const id = (e.currentTarget as HTMLElement).dataset.service!;
-      if (active === id) deactivate(); // tap the active row again → bird takes off
+      if (active === id) deactivate(); // tap the active row again → bird takes off (or back to the default)
       else activate(id, T.tapDelayMs);
     };
     const onFocus = (e: FocusEvent) => {
       const row = (e.target as HTMLElement).closest<HTMLElement>("[data-service]");
+      primeHome();
       if (row && lastPointer !== "touch") activate(row.dataset.service!, T.hoverDelayMs);
     };
     const onFocusOut = (e: FocusEvent) => {
@@ -463,9 +528,19 @@ export default function ServicesSection() {
     // loaded flags cleared, so the next use loads them again exactly as the first
     // time did (normally from the HTTP cache). Hysteresis: nothing is released
     // during ordinary scrolling past, and never a clip that is still loading.
+    // The default bird at rest counts as "no bird out": it is handed back to its
+    // still (same pose, same spot) and its clips are released too.
     let releaseTimer = 0;
     const release = () => {
-      if (phase !== "idle" || want || current) return;
+      const homeAtRest = home && phase === "perched" && current === home && active === home && want === home;
+      if (!homeAtRest && (phase !== "idle" || want || current)) return;
+      const still = home ? stills.get(home) : undefined;
+      if (homeAtRest && still) {
+        if (!still.complete || !still.naturalWidth) return; // still not in yet: keep the video
+        gsap.killTweensOf(rest(home!));
+        gsap.set(P(home!).enter, { autoAlpha: 0 });
+        gsap.set(still, { autoAlpha: 1 });
+      }
       for (const v of allVideos) {
         if (!v.dataset.loaded || !isFull(v)) continue;
         v.pause();
@@ -474,21 +549,35 @@ export default function ServicesSection() {
         delete v.dataset.loaded;
       }
     };
+    const html = document.documentElement;
     const far = new IntersectionObserver(
       (es) => {
         window.clearTimeout(releaseTimer);
         if (!es[es.length - 1].isIntersecting) releaseTimer = window.setTimeout(release, 10_000);
+        // Approaching: the default bird is on its perch before the section shows.
+        // Not during the intro: the page isn't laid out yet (the stage's pin is
+        // added later), so "near" is wrong and the still would compete with the loader.
+        else if (!html.classList.contains("zorx-locked")) perchHome();
       },
       { rootMargin: "150% 0px" },
     );
     far.observe(root);
+    // Intro over: measure again (observe() reports the current state at once).
+    const unlock = new MutationObserver(() => {
+      if (html.classList.contains("zorx-locked")) return;
+      unlock.disconnect();
+      far.unobserve(root);
+      far.observe(root);
+    });
+    if (html.classList.contains("zorx-locked")) unlock.observe(html, { attributes: true, attributeFilter: ["class"] });
 
     return () => {
       seq++;
       window.clearTimeout(timer);
       window.clearTimeout(releaseTimer);
       far.disconnect();
-      gsap.killTweensOf([...allVideos, ...[...grips.values()].map((g) => g.el)]);
+      unlock.disconnect();
+      gsap.killTweensOf([...allVideos, ...stills.values(), ...[...grips.values()].map((g) => g.el)]);
       grips.forEach((g) => g.ctl.hide());
       allVideos.forEach((v) => {
         v.pause();
@@ -518,7 +607,7 @@ export default function ServicesSection() {
       </h2>
       <ul className="zorx-services-list">
         {SERVICES.map((s) => (
-          <ServiceRow key={s.id} service={s} />
+          <ServiceRow key={s.id} service={s} active={s.id === DEFAULT_SERVICE} />
         ))}
       </ul>
       <BirdAnimation birds={SERVICES.flatMap((s) => (s.bird ? [s.bird] : []))} />

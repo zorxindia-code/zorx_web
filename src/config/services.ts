@@ -51,6 +51,12 @@ export interface BirdClip {
   meta: BirdPlacement;
   /** How the resting feet hold the divider, for a bird whose body hides it. */
   grip?: BirdGrip;
+  /**
+   * The resting pose as a still (transparent WebP): the enter clip's last frame,
+   * same size and coordinates as the clips. Lets the default bird sit on its
+   * perch from the first moment, without downloading or seeking its clips.
+   */
+  perched?: string;
 }
 
 /**
@@ -103,6 +109,9 @@ export const SERVICES: readonly Service[] = [
       exit: { webm: "/videos/bird/branding-bird-exit.webm", hevc: "/videos/bird/branding-bird-exit-hevc.v2.mp4" },
       meta: brandingMeta,
       grip: brandingGrip,
+      // Enter clip frame 113 of 114 (the landing's final frame), VP9 alpha decode →
+      // WebP q85 + lossless-quality alpha (55 KB).
+      perched: "/videos/bird/branding-bird-perched.webp",
     },
   },
   {
@@ -154,6 +163,15 @@ export const SERVICES: readonly Service[] = [
     },
   },
 ];
+
+/**
+ * The row shown active when nobody is interacting with the section: highlighted
+ * from the first paint, its bird already perched (its `perched` still, no
+ * entrance). Hovering another row sends it off as usual; when the interaction
+ * ends (pointer leaves, tap outside, focus leaves) the section returns to it and
+ * its bird flies back in. Null = no default (all rows outlined, no bird).
+ */
+export const DEFAULT_SERVICE: string | null = "branding";
 
 export const SERVICES_TUNING = {
   /** Hover intent before the bird flies in (desktop / keyboard). */

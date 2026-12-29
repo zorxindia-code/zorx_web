@@ -11,6 +11,13 @@ import type { BirdClip } from "@/config/services";
 export function BirdAnimation({ birds }: { birds: BirdClip[] }) {
   return (
     <>
+      {/* Resting-pose still (see BirdClip.perched): source set by ServicesSection when near. */}
+      {birds.map((b) =>
+        b.perched ? (
+          // eslint-disable-next-line @next/next/no-img-element -- a transform-positioned overlay sized to the clip, not content
+          <img key={`${b.id}-still`} data-still={b.id} className="zorx-service-bird" alt="" aria-hidden="true" decoding="async" />
+        ) : null,
+      )}
       {birds.flatMap((b) =>
         (["enter", "exit"] as const).map((role) => (
           <video
